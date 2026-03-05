@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spare Parts Shop System</title>
+  <link rel="preload" as="image" href="bimage.jpg">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      /* background: url('bimage.jpg') no-repeat center center/cover; */
+      background: #000 url('bimage.jpg') no-repeat center center/cover;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .container {
+      position: relative;
+      text-align: center;
+      color: white;
+      z-index: 10;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+
+    .text-block {
+      transform: translateY(1.5cm);
+
+    }
+
+
+
+    .car-wrapper {
+      position: relative;
+      margin-bottom: 1cm;
+    }
+
+
+
+
+
+
+
+    h1 {
+      font-size: 3.6rem;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+
+
+
+
+    p {
+      font-size: 1.6rem;
+      margin-top: 14px;
+      visibility: hidden;
+      font-weight: 300;
+    }
+
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+
+
+    .car-wrapper {
+      position: relative;
+      height: 0;
+    }
+
+    .car-animation {
+      position: absolute;
+      bottom: calc(100% + 0.6cm);
+
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100vw;
+      height: 200px;
+      overflow: visible;
+      z-index: 20;
+    }
+
+
+
+
+
+    .car-animation img {
+      position: absolute;
+      bottom: 0;
+      left: -300px;
+      width: 320px;
+      filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.7));
+      transition: transform 0.3s;
+      z-index: 3;
+      display: none;
+    }
+
+    .rear-light,
+    .head-light {
+      position: absolute;
+      bottom: 40px;
+      height: 30px;
+      display: none;
+      z-index: 2;
+    }
+
+
+    .head-light {
+      left: 0px;
+      width: 260px;
+      background: radial-gradient(ellipse at left, rgba(255, 255, 160, 0.6), rgba(255, 255, 160, 0));
+      transform: rotate(3deg);
+      filter: blur(20px);
+    }
+
+
+
+
+
+
+
+
+
+    .animate-drive {
+      animation: drive 6.5s linear forwards;
+      display: block !important;
+    }
+
+    .move-light {
+      animation: drive 6.5s linear forwards;
+      display: block !important;
+    }
+
+    @keyframes drive {
+      0% {
+        left: -300px;
+      }
+
+      100% {
+        left: calc(100vw + 300px);
+      }
+    }
+
+    .speed-trail {
+      position: absolute;
+      bottom: 0;
+      width: 100px;
+      height: 60px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 80%);
+      filter: blur(8px);
+      animation: trailMove 6.5s linear forwards;
+      z-index: 1;
+      opacity: 0.6;
+      display: none;
+    }
+
+    .speed-trail.left {
+      left: -280px;
+    }
+
+    .speed-trail.right {
+      left: -220px;
+    }
+
+    @keyframes trailMove {
+      0% {
+        left: -280px;
+        opacity: 0.6;
+      }
+
+      100% {
+        left: calc(100vw + 100px);
+        opacity: 0;
+      }
+    }
+
+    .engine-glow {
+      position: absolute;
+      bottom: 0;
+      left: -240px;
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle, rgba(255, 140, 0, 0.6), rgba(255, 0, 0, 0));
+      animation: glowPulse 1s ease-in-out infinite alternate;
+      filter: blur(6px);
+      z-index: 1;
+      opacity: 0.8;
+      display: none;
+    }
+
+    @keyframes glowPulse {
+      from {
+        transform: scale(1);
+        opacity: 0.6;
+      }
+
+      to {
+        transform: scale(1.4);
+        opacity: 0.9;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay"></div>
+
+  <div class="container">
+    <div class="text-block">
+      <h1>Marvel Autos</h1>
+      <p id="instruction">Click Enter to continue</p>
+    </div>
+
+    <div class="car-wrapper">
+      <div class="car-animation">
+        <div class="speed-trail left" id="trailLeft"></div>
+        <div class="speed-trail right" id="trailRight"></div>
+        <div class="engine-glow" id="glow"></div>
+        <div class="rear-light" id="rearLight"></div>
+        <div class="head-light" id="headLight"></div>
+        <img src="images/car.png" alt="Running Car" id="car" />
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgAudio" src="audio/car_intro.mp3" preload="auto"></audio>
+
+  <script>
+    let hasStarted = false;
+
+    function startAnimationAndSound() {
+      if (!hasStarted) {
+        hasStarted = true;
+
+        document.getElementById('instruction').style.visibility = 'visible';
+        const car = document.getElementById('car');
+        // const rear = document.getElementById('rearLight');
+        const front = document.getElementById('headLight');
+
+        car.classList.add('animate-drive');
+        // rear.classList.add('move-light');
+        front.classList.add('move-light');
+
+        document.getElementById('trailLeft').style.display = 'block';
+        document.getElementById('trailRight').style.display = 'block';
+        document.getElementById('glow').style.display = 'block';
+        // rear.style.display = 'block';
+        front.style.display = 'block';
+
+        const audio = document.getElementById('bgAudio');
+        audio.play().catch(err => console.warn("Playback failed:", err));
+
+        setTimeout(() => {
+          audio.pause();
+          audio.currentTime = 0;
+        }, 5800);
+      } else {
+        window.location.href = 'login.html';
+      }
+    }
+
+    document.addEventListener("click", startAnimationAndSound);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        startAnimationAndSound();
+      }
+    });
+  </script>
+</body>
+
+</html>

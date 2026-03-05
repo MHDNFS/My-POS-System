@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- <title>Invoice</title> -->
+  <title>Invoice</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+
+
+
+
+
+
+
+    .sidebar {
+      /* width: 250px; */
+      width: 240px;
+      height: calc(100vh - 60px);
+      background-color: #f8f9fa;
+      padding-top: 20px;
+      position: fixed;
+      top: 60px;
+      left: 0;
+    }
+
+
+
+
+
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: 0.3s;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+
+    .sidebar a:hover {
+      background-color: #e0e0e0;
+    }
+
+    .sidebar a.active {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: #fff;
+      /* border-radius: 20px; */
+      border-radius: 10px;
+    }
+
+
+
+
+
+    .content {
+      margin-left: 260px;
+      padding: 40px;
+      flex-grow: 1;
+    }
+
+
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px 5%;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .invoice-meta {
+      max-width: 600px;
+      margin: 0 auto 30px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 14px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .invoice-meta p {
+      margin: 6px 0;
+    }
+
+    .invoice-meta select,
+    .invoice-meta button {
+      margin-top: 5px;
+      padding: 5px 8px;
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      background-color: white;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #f0f0f0;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      text-align: center;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    .add-btn {
+      display: block;
+      margin: 0 auto 20px auto;
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .add-btn:hover {
+      background-color: #218838;
+    }
+
+    .delete-btn {
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    .totals {
+      max-width: 600px;
+      margin: 0 auto;
+      margin-top: 30px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .totals div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 5px;
+      padding: 0px;
+    }
+
+
+
+    .totals label {
+      font-weight: bold;
+    }
+
+    .totals input {
+      width: 150px;
+      text-align: right;
+      padding: 6px;
+      font-size: 14px;
+    }
+
+    .footer-msg {
+      text-align: center;
+      margin-top: 60px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+
+    .topbar {
+      width: 100%;
+      height: 60px;
+      /* background: linear-gradient(to right, #f12711, #f5af19, rgba(3, 3, 71, 0.951)); */
+      background: linear-gradient(90deg, #182848, #4b6cb7, black);
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      font-size: 20px;
+      font-weight: bold;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* .sidebar {
+      width: 250px;
+      height: calc(100vh - 60px);
+      background-color: #f8f9fa;
+      padding-top: 20px;
+      position: fixed;
+      top: 60px;
+      left: 0;
+    }
+
+ */
+
+    .content {
+      margin-left: 260px;
+      margin-top: 80px;
+      padding-right: 20px;
+      height: calc(100vh - 80px);
+      overflow-y: auto;
+    }
+
+
+    #notificationDropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      min-width: 250px;
+      max-height: 300px;
+      overflow-y: auto;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 2000;
+    }
+
+    #notificationDropdown.show {
+      display: block;
+    }
+
+    #notificationWrapper {
+      position: relative;
+    }
+
+    #notificationList .item {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #notificationList .item:hover {
+      background: #f2f2f2;
+    }
+
+
+
+
+    /* ✅ LOW STOCK DROPDOWN STYLE */
+    #lowStockDropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      min-width: 280px;
+      max-width: 300px;
+      white-space: normal;
+      word-break: break-word;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 2000;
+    }
+
+    #lowStockList .item {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #lowStockList .item:hover {
+      background: #f2f2f2;
+    }
+  </style>
+
+
+</head>
+
+<!-- <body> -->
+
+<body style="margin:0; padding:0; height:100vh; overflow:hidden;">
+
+
+
+  <!-- Topbar Start -->
+
+
+  <div class="topbar d-flex justify-content-between align-items-center px-4">
+    <!-- <div>
+      <i class="fas fa-file-invoice-dollar me-2"></i> Marvel Autos — Invoice
+    </div> -->
+
+    <div>
+      <img src="logo.png" alt="Marvel Autos Logo"
+        style="height:90px; width: auto;margin-left:-44px ;margin-right:-16px; object-fit: contain; vertical-align: middle;border-radius:8px;background-color:none;" />
+      <span style="font-size:20px;font-weight:600;">Invoices</span>
+      <!-- <span style="font-size:18px;border:1px solid black;padding:10px;border-radius:8px;margin-left:50px;box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;"> Dashboard <i class="fas fa-home me-2"></i></span> -->
+
+    </div>
+
+
+
+
+
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <div style="cursor:pointer;" onclick="window.location.href='user.html'">
+        <span id="topbarUsername" class="text-light fw-semibold"></span>
+        <img id="topbarImage" src="uimage/default.jpg" alt="Profile" class="rounded-circle" width="40" height="40"
+          style="object-fit: cover; border: 2px solid #fff;">
+      </div>
+
+
+
+
+
+
+      <!-- ✅ LOW STOCK ICON -->
+      <div class="position-relative" id="lowStockWrapper" style="cursor:pointer;">
+        <i class="fas fa-box-open fs-5 text-warning" id="lowStockIcon"></i>
+        <span id="lowStockBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          style="font-size: 10px; display:none;">0</span>
+        <div id="lowStockDropdown" class="dropdown-menu dropdown-menu-end shadow">
+          <div class="dropdown-header fw-bold">Low Stock Alert</div>
+          <div id="lowStockList"></div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+      <!-- <div style="cursor:pointer;">
+        <i class="fas fa-bell fa-lg text-light"></i>
+      </div> -->
+
+      <div class="position-relative" style="cursor:pointer;" id="notificationWrapper">
+        <i class="fas fa-bell fs-5" id="notificationIcon"></i>
+        <span id="notificationBadge"
+          class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          style="font-size: 10px; display:none;">0</span>
+        <div id="notificationDropdown" class="dropdown-menu dropdown-menu-end shadow">
+          <div class="dropdown-header fw-bold">Notifications</div>
+          <div id="notificationList"></div>
+        </div>
+      </div>
+
+    </div>
+
+
+
+  </div>
+
+  <!-- Topbar End -->
+
+  <!-- Sidebar Start -->
+  <div class="sidebar">
+
+    <a href="/dashboard"><i class="fas fa-home me-2"></i> Dashboard</a>
+    <!-- <a href="/dashboard">Dashboard</a> -->
+
+    <a href="/client"><i class="fas fa-users me-2"></i> Client Management</a>
+    <!-- <a href="/client"> Client Management</a> -->
+
+    <a href="/Management"><i class="fas fa-boxes-stacked me-2" style="padding-right:3px;"></i> Product Management</a>
+    <!-- <a href="/Management">Product Management</a> -->
+
+    <a href="/invoice" class="active"><i class="fas fa-file-invoice-dollar me-2" style="padding-right:9px;"></i> Invoice
+      Management</a>
+    <!-- <a href="/invoice" class="active"> Invoice Management</a> -->
+
+    <a href="/print-bill"><i class="fas fa-file-invoice me-2" style="padding-right:9px;"></i> Bill</a>
+    <!-- <a href="/print-bill"> Bill</a> -->
+
+    <a href="/sales-history"><i class="fas fa-clock-rotate-left me-2" style="padding-right:6px;"></i> Sales History</a>
+    <!-- <a href="/sales-history"> Sales History</a> -->
+
+    <a href="/sales-report"><i class="fas fa-chart-line me-2" style="padding-right:6px;"></i> Sales Report</a>
+    <!-- <a href="/sales-report"> Sales Report</a> -->
+
+
+    <a href="/finance"><i class="fas fa-coins me-2" style="padding-right:7px;"></i> Finance Management</a>
+    <!-- <a href="/finance"> Finance Management</a> -->
+
+    <!-- <a href="/notification"><i class="fas fa-bell me-2" style="padding-right:14px;"></i>Notification</a> -->
+    <!-- <a href="/notification">Notification</a> -->
+
+    <a href="/purchases"><i class="fas fa-cart-shopping me-2" style="padding-right:9px;"></i>Purchases</a>
+    <!-- <a href="/purchases"></i>Purchases</a> -->
+
+
+  </div>
+  <!-- Sidebar End -->
+
+
+  <div class="content">
+    <div class="container">
+
+
+      <h1>Invoice</h1>
+
+      <!-- Invoice Metadata -->
+      <!-- <div style="margin-bottom: 20px; font-family: monospace;"> -->
+      <div class="invoice-meta">
+        <p><strong>★ MARVEL AUTOS ★</strong><br>
+          <!-- THREE-WHEELER SPARE PARTS<br> -->
+          PREMIUM CAR SPARE PARTS | EXPERT SOLUTIONS<br>
+          <!-- PREMIUM CAR SPARE PARTS | EXPERT SOLUTIONS<br> -->
+          NO 74 KANDY ROAD, GELIOYA<br>
+          TEL:0768896422</p>
+
+        <p>---------------------------------------------------</p>
+
+        <p>
+          INVOICE No: <span id="invoiceNo">MVL0001</span><br>
+          Date : <span id="invoiceDate"></span><br>
+          Time : <span id="invoiceTime"></span><br><br>
+          <!-- Cashier : <span id="cashier">#Username</span><br> -->
+          Cashier :
+          <select id="cashierSelect">
+            <option value="">Select Cashier</option>
+          </select>
+          <br><br>
+
+          Customer :
+          <select id="customerSelect">
+            <option value="Cash">Select Customer</option>
+          </select>
+          <button onclick="addNewCustomer()">➕ Add New</button>
+
+        </p>
+
+        <p>---------------------------------------------------</p>
+      </div>
+
+
+      <button class="add-btn" onclick="addRow()">+ Add Item</button>
+
+      <table id="invoiceTable">
+        <thead>
+          <tr>
+            <th>Desc</th>
+
+            <!-- marked area -->
+            <!-- <th>(C) Price</th> -->
+            <th style="display: none;">(C) Price</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Disc(%)</th>
+            <th>Value</th>
+            <!-- <th>Profit</th> -->
+            <th style="display: none;">Profit</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="invoiceBody">
+          <!-- Rows will be added here -->
+        </tbody>
+      </table>
+
+      <div class="totals">
+        <div><label>Gross Total:</label>
+          <div style="display: flex; align-items: center; gap: 5px;"><input type="text" id="grossTotal"
+              readonly><span>Rs</span></div>
+        </div>
+
+        <div><label>Item Discount:</label>
+          <div style="display: flex; align-items: center; gap: 5px;"><input type="text" id="itemDiscount"
+              readonly><span>Rs</span></div>
+        </div>
+
+
+        <div><label>Overall Discount:</label>
+          <div style="display: flex; align-items: center; gap: 5px;"><input type="number" id="overallDiscount" value="0"
+              oninput="updateTotals()"><span>Rs</span></div>
+        </div>
+
+
+        <div><label>Net Total:</label>
+          <div style="display: flex; align-items: center; gap: 5px;"><input type="text" id="netTotal"
+              readonly><span>Rs</span></div>
+        </div>
+
+        <div><label>Cash:</label>
+          <div style="display: flex; align-items: center; gap: 5px;"><input type="number" id="cashInput" value="0"
+              oninput="updateTotals()"><span>Rs</span></div>
+        </div>
+
+
+        <div><label>Change:</label>
+          <div style="display: flex; align-items: center; gap: 5px;"><input type="text" id="changeOutput"
+              readonly><span>Rs</span></div>
+        </div>
+
+        <!-- <div><label>Total Profit:</label>
+          <div style="display: flex; align-items: center; gap: 5px;">
+            <input type="text" id="totalProfit" readonly><span>Rs</span>
+          </div>
+        </div> -->
+
+        <div style="display: none;"><label>Total Profit:</label>
+          <div style="display: flex; align-items: center; gap: 5px;">
+            <input type="text" id="totalProfit" readonly><span>Rs</span>
+          </div>
+        </div>
+
+        <!-- New Bill Profit Section -->
+        <!-- <div><label>Bill Profit:</label>
+          <div style="display: flex; align-items: center; gap: 5px;">
+            <input type="text" id="billProfit" readonly><span>Rs</span>
+          </div>
+        </div> -->
+
+        <!-- New Bill Profit Section -->
+        <div style="display: none;"><label>Bill Profit:</label>
+          <div style="display: flex; align-items: center; gap: 5px;">
+            <input type="text" id="billProfit" readonly><span>Rs</span>
+          </div>
+        </div>
+
+
+
+
+      </div>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button onclick="printInvoice()">🖨️ Print Preview</button>
+      </div>
+
+
+
+
+      <script>
+
+        function addRow() {
+          const table = document.getElementById('invoiceBody');
+          const row = document.createElement('tr');
+
+
+          row.innerHTML = `
+        <td>
+          <div class="dropdown-container">
+            <input type="text" class="form-control product-search" placeholder="Search Product..." onkeyup="filterProducts(this)">
+            <select class="product-select mt-1">
+              <option value="">Select Product</option>
+              <!-- Options will be populated dynamically -->
+            </select>
+          </div>
+        </td>
+
+
+    
+
+
+    
+    <td style="display: none;"><input type="number" class="cost-price" value="0" readonly></td>
+    <td><input type="number" class="qty" value="1" min="1" oninput="calculateValue(this)"></td>
+    <td><input type="number" class="price" value="0" readonly></td>
+   
+    <td><input type="number" class="disc" value="0" readonly></td>
+
+    <td><input type="text" class="value" value="0.00" readonly></td>
+    <td style="display: none;"><input type="text" class="profit" value="0.00" readonly></td>
+    <td><button class="delete-btn" onclick="deleteRow(this)">🗑️</button></td>
+  `;
+          table.appendChild(row);
+          populateProductDropdown(row.querySelector('.product-select'));
+        }
+
+
+
+
+
+
+
+
+        function populateProductDropdown(selectElement) {
+          fetch('/api/products')
+            .then(response => response.json())
+            .then(products => {
+              // ✅ STEP 1: Filter out expired products
+              const validProducts = products.filter(product => {
+                const isExpired = product.expiry_date &&
+                  new Date(product.expiry_date).setHours(0, 0, 0, 0) < new Date().setHours(0, 0, 0, 0);
+                return !isExpired;
+              });
+
+              // ✅ STEP 2: Group products by name and calculate combined stock
+              const grouped = {};
+              validProducts.forEach(product => {
+                if (!grouped[product.name]) {
+                  grouped[product.name] = {
+                    name: product.name,
+                    totalStock: 0
+                  };
+                }
+                grouped[product.name].totalStock += product.stock;
+              });
+
+              // ✅ STEP 3: Create dropdown options with combined stock
+              Object.values(grouped).forEach(group => {
+                const option = document.createElement('option');
+                option.value = group.name; // Store product name as value
+                option.textContent = `${group.name} (Stock: ${group.totalStock})`;
+                option.dataset.productName = group.name;
+                option.dataset.totalStock = group.totalStock;
+                selectElement.appendChild(option);
+              });
+
+              // ✅ STEP 4: Attach change event AFTER options are loaded
+              attachProductSelectEvent(selectElement);
+            })
+            .catch(error => console.error('Error fetching products:', error));
+        }
+
+        // ✅ NEW FUNCTION: Handle product selection separately
+        function attachProductSelectEvent(selectElement) {
+          selectElement.addEventListener('change', (e) => {
+            const selectedOption = e.target.selectedOptions[0];
+
+            // Skip if "Select Product" is chosen
+            if (!selectedOption.dataset.productName) {
+              return;
+            }
+
+            const productName = selectedOption.dataset.productName;
+            const totalStock = selectedOption.dataset.totalStock;
+            const row = e.target.closest('tr');
+
+            // Store product name and total stock in row dataset
+            row.dataset.productName = productName;
+            row.dataset.totalStock = totalStock;
+
+            // Reset quantity to 1 and trigger calculation
+            const qtyInput = row.querySelector('.qty');
+            qtyInput.value = 1;
+
+            // Automatically trigger batch split calculation
+            calculateValue(qtyInput);
+          });
+        }
+
+
+
+
+        function filterProducts(input) {
+          const container = input.closest('.dropdown-container');
+          const select = container.querySelector('.product-select');
+          const filter = input.value.toLowerCase();
+
+          Array.from(select.options).forEach(option => {
+            const text = option.textContent.toLowerCase();
+            const code = option.dataset.code ? option.dataset.code.toLowerCase() : "";
+            if (text.includes(filter) || code.includes(filter)) {
+              option.style.display = '';
+            } else {
+              option.style.display = 'none';
+            }
+          });
+        }
+
+
+
+
+
+
+
+
+
+
+
+        // ✅ Go to add-client page and remember the return URL
+        function addNewCustomer() {
+          const currentUrl = window.location.href;
+          window.location.href = `http://localhost:3000/add-client.html?return=${encodeURIComponent(currentUrl)}`;
+        }
+
+
+
+
+        function deleteRow(btn) {
+          btn.closest('tr').remove();
+          updateTotals();
+        }
+
+
+
+
+
+
+
+
+
+
+
+        function calculateValue(input) {
+          const row = input.closest('tr');
+          const qtyInput = row.querySelector('.qty');
+          const requestedQty = parseFloat(qtyInput.value) || 0;
+          const productName = row.dataset.productName;
+
+          // ✅ Check if this row is already filled with a specific batch
+          const isFilledRow = row.dataset.productId && row.dataset.batchNo;
+
+          if (!productName) {
+            alert('Please select a product first!');
+            qtyInput.value = 1;
+            return;
+          }
+
+
+
+          // ✅ If row is already filled, check if user wants MORE than this batch has
+          if (isFilledRow) {
+            const maxQty = parseFloat(row.dataset.maxQty) || 0;
+
+            if (requestedQty > maxQty) {
+              // User wants more than this batch has - need to split across batches!
+              // Reset row data to trigger fresh batch split
+              row.dataset.productId = '';
+              row.dataset.batchNo = '';
+
+              // Call backend again with the full quantity
+              fetch(`/api/calculate-batch-split?productName=${encodeURIComponent(productName)}&quantity=${requestedQty}`)
+                .then(res => res.json())
+                .then(data => {
+                  if (!data.success) {
+                    alert(data.message || 'Failed to calculate batch split');
+                    qtyInput.value = maxQty;
+                    validateAndRecalculateSplitRow(qtyInput);
+                    return;
+                  }
+
+                  const allocation = data.allocation;
+
+                  if (allocation.length === 1) {
+                    // Still fits in one batch
+                    fillRowWithBatch(row, allocation[0], false);
+                    updateTotals();
+                  } else {
+                    // Need multiple batches - show alert with product name
+                    const firstBatch = allocation[0];
+                    const productDisplayName = firstBatch.name;
+
+                    let alertMessage = `🚨 Stock Split Required!\n\n`;
+                    alertMessage += `${firstBatch.batch_no}, ${productDisplayName} is over (Sold: ${firstBatch.quantity}).\n`;
+                    alertMessage += `Next batch ${allocation[1].batch_no}, ${productDisplayName} is open to sale.\n\n`;
+                    // alertMessage += ` Multiple rows will be created automatically.`;
+
+                    alert(alertMessage);
+
+                    // Remove duplicate rows
+                    const allRows = Array.from(document.querySelectorAll('#invoiceBody tr'));
+                    allRows.forEach(r => {
+                      if (r !== row && r.dataset.productName === productName) {
+                        r.remove();
+                      }
+                    });
+
+                    // Fill current row with first batch
+                    fillRowWithBatch(row, allocation[0], true);
+
+                    // Create new rows for remaining batches
+                    let lastInsertedRow = row;
+                    for (let i = 1; i < allocation.length; i++) {
+                      const newRow = createNewRow();
+                      fillRowWithBatch(newRow, allocation[i], true);
+                      lastInsertedRow.parentNode.insertBefore(newRow, lastInsertedRow.nextSibling);
+                      lastInsertedRow = newRow;
+                    }
+
+                    updateTotals();
+                  }
+                })
+                .catch(error => {
+                  console.error('Error calculating batch split:', error);
+                  alert('Failed to calculate batch distribution. Please try again.');
+                  qtyInput.value = maxQty;
+                  validateAndRecalculateSplitRow(qtyInput);
+                });
+
+              return;
+            }
+
+            // If within limits, just recalculate
+            validateAndRecalculateSplitRow(qtyInput);
+            return;
+          }
+
+
+
+
+
+          // ✅ For NEW selection, check against total combined stock
+          const totalStock = parseFloat(row.dataset.totalStock) || 0;
+          if (requestedQty > totalStock) {
+            alert(`Only ${totalStock} item(s) available across all batches. You cannot sell ${requestedQty}.`);
+            qtyInput.value = totalStock;
+            return;
+          }
+
+          // ✅ Call backend API to calculate batch split
+          fetch(`/api/calculate-batch-split?productName=${encodeURIComponent(productName)}&quantity=${requestedQty}`)
+            .then(res => res.json())
+            .then(data => {
+              if (!data.success) {
+                alert(data.message || 'Failed to calculate batch split');
+                return;
+              }
+
+              const allocation = data.allocation;
+
+              if (allocation.length === 1) {
+                // ✅ CASE 1: Single batch - Fill current row
+                const batch = allocation[0];
+                fillRowWithBatch(row, batch, false);
+                updateTotals();
+
+              } else {
+                // ✅ CASE 2: Multiple batches - Show custom alert
+
+                // Build custom alert message
+                const firstBatch = allocation[0];
+                const productDisplayName = firstBatch.name;
+                let alertMessage = `🚨 ${productDisplayName}\n\n`;
+                alertMessage += `${firstBatch.batch_no} is over (Sold: ${firstBatch.quantity}).\n`;
+                alertMessage += `Next batch ${allocation[1].batch_no} is open to sale.\n\n`;
+                alertMessage += `✅ Multiple rows will be created automatically.`;
+
+                alert(alertMessage);
+
+                // Remove all existing rows for this product (to avoid duplicates)
+                const allRows = Array.from(document.querySelectorAll('#invoiceBody tr'));
+                allRows.forEach(r => {
+                  if (r !== row && r.dataset.productName === productName) {
+                    r.remove();
+                  }
+                });
+
+                // Fill first batch in current row
+                fillRowWithBatch(row, allocation[0], true);
+
+                // Create new rows for remaining batches
+                let lastInsertedRow = row;
+                for (let i = 1; i < allocation.length; i++) {
+                  const newRow = createNewRow();
+                  fillRowWithBatch(newRow, allocation[i], true);
+                  lastInsertedRow.parentNode.insertBefore(newRow, lastInsertedRow.nextSibling);
+                  lastInsertedRow = newRow;
+                }
+
+                updateTotals();
+              }
+            })
+            .catch(error => {
+              console.error('Error calculating batch split:', error);
+              alert('Failed to calculate batch distribution. Please try again.');
+            });
+        }
+
+
+        // ✅ Helper function: Fill row with batch data
+        function fillRowWithBatch(row, batch, isPartOfSplit) {
+          row.dataset.productId = batch.id;
+          row.dataset.productName = batch.name;
+          row.dataset.batchNo = batch.batch_no;
+          row.dataset.totalStock = batch.availableStock;
+          row.dataset.maxQty = batch.availableStock;
+
+          // Set product name in dropdown (display only) - hide search box
+          const dropdownContainer = row.querySelector('.dropdown-container');
+          const select = row.querySelector('.product-select');
+          const searchBox = row.querySelector('.product-search');
+
+          if (select && dropdownContainer && searchBox) {
+            select.innerHTML = `<option selected>${batch.name} (Batch: ${batch.batch_no})</option>`;
+            select.disabled = true;
+            searchBox.style.display = 'none';
+          }
+
+          // Fill input fields
+          const qtyInput = row.querySelector('.qty');
+          qtyInput.value = batch.quantity;
+
+          // ✅ Allow user to edit quantity within limits for split rows
+          if (isPartOfSplit) {
+            qtyInput.max = batch.availableStock;
+            qtyInput.title = `Max available: ${batch.availableStock}`;
+            qtyInput.oninput = function () {
+              validateAndRecalculateSplitRow(this);
+            };
+          }
+
+          row.querySelector('.price').value = batch.price.toFixed(2);
+          row.querySelector('.cost-price').value = batch.cost_price.toFixed(2);
+          row.querySelector('.disc').value = batch.discount.toFixed(2);
+
+          // Calculate value and profit
+          const qty = batch.quantity;
+          const price = batch.price;
+          const costPrice = batch.cost_price;
+          const disc = batch.discount;
+
+          const discountedPrice = price * (1 - disc / 100);
+          const value = qty * discountedPrice;
+          const cost = qty * costPrice;
+          const profit = value - cost;
+
+          row.querySelector('.value').value = value.toFixed(2);
+          const profitInput = row.querySelector('.profit');
+          profitInput.value = profit.toFixed(2);
+
+          // Color profit
+          if (profit > 0) {
+            profitInput.style.color = "green";
+          } else if (profit < 0) {
+            profitInput.style.color = "red";
+          } else {
+            profitInput.style.color = "black";
+          }
+        }
+
+        // ✅ NEW FUNCTION: Validate quantity changes in split rows
+        function validateAndRecalculateSplitRow(qtyInput) {
+          const row = qtyInput.closest('tr');
+          const maxQty = parseFloat(row.dataset.maxQty) || 0;
+          const enteredQty = parseFloat(qtyInput.value) || 0;
+
+          // Validate quantity doesn't exceed batch stock
+          if (enteredQty > maxQty) {
+            alert(`This batch (${row.dataset.batchNo}) only has ${maxQty} items available.`);
+            qtyInput.value = maxQty;
+            return;
+          }
+
+          // Recalculate row values
+          const qty = parseFloat(qtyInput.value) || 0;
+          const price = parseFloat(row.querySelector('.price').value) || 0;
+          const costPrice = parseFloat(row.querySelector('.cost-price').value) || 0;
+          const disc = parseFloat(row.querySelector('.disc').value) || 0;
+
+          const discountedPrice = price * (1 - disc / 100);
+          const value = qty * discountedPrice;
+          const cost = qty * costPrice;
+          const profit = value - cost;
+
+          row.querySelector('.value').value = value.toFixed(2);
+          const profitInput = row.querySelector('.profit');
+          profitInput.value = profit.toFixed(2);
+
+          // Color profit
+          if (profit > 0) {
+            profitInput.style.color = "green";
+          } else if (profit < 0) {
+            profitInput.style.color = "red";
+          } else {
+            profitInput.style.color = "black";
+          }
+
+          // Update totals
+          updateTotals();
+        }
+
+        // ✅ Helper function: Create new row for additional batches
+        function createNewRow() {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>
+              <div class="dropdown-container">
+                <input type="text" class="form-control product-search" placeholder="Search Product..." onkeyup="filterProducts(this)">
+                <select class="product-select mt-1">
+                  <option value="">Select Product</option>
+                </select>
+              </div>
+            </td>
+            <td style="display:none;"><input type="number" class="cost-price" value="0" readonly></td>
+            <td><input type="number" class="qty" value="1" min="1" oninput="calculateValue(this)"></td>
+            <td><input type="number" class="price" value="0" readonly></td>
+            <td><input type="number" class="disc" value="0" readonly></td>
+            <td><input type="text" class="value" value="0.00" readonly></td>
+            <td style="display:none;"><input type="text" class="profit" value="0.00" readonly></td>
+            <td><button class="delete-btn" onclick="deleteRow(this)">🗑️</button></td>
+          `;
+          return row;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        function updateTotals() {
+          const rows = document.querySelectorAll('#invoiceBody tr');
+          let grossTotal = 0;
+          let itemDiscount = 0;
+
+          rows.forEach(row => {
+            const qty = parseFloat(row.querySelector('.qty').value) || 0;
+            const price = parseFloat(row.querySelector('.price').value) || 0;
+            const disc = parseFloat(row.querySelector('.disc').value) || 0;
+
+            grossTotal += qty * price;
+            itemDiscount += qty * price * (disc / 100);
+          });
+
+          const overallDiscount = parseFloat(document.getElementById('overallDiscount').value) || 0;
+          const netTotal = grossTotal - itemDiscount - overallDiscount;
+          const cash = parseFloat(document.getElementById('cashInput').value) || 0;
+          const change = cash - netTotal;
+
+          document.getElementById('grossTotal').value = grossTotal.toFixed(2);
+          document.getElementById('itemDiscount').value = itemDiscount.toFixed(2);
+          document.getElementById('netTotal').value = netTotal.toFixed(2);
+          document.getElementById('changeOutput').value = change.toFixed(2);
+          // 🧠 New - Calculate Total Profit
+          let totalProfit = 0;
+          rows.forEach(row => {
+            totalProfit += parseFloat(row.querySelector('.profit').value) || 0;
+          });
+          // document.getElementById('totalProfit').value = totalProfit.toFixed(2);
+          const totalProfitInput = document.getElementById('totalProfit');
+          totalProfitInput.value = totalProfit.toFixed(2);
+
+          // ✅ Coloring Total Profit
+          if (totalProfit > 0) {
+            totalProfitInput.style.color = "green"; // Positive profit
+          } else if (totalProfit < 0) {
+            totalProfitInput.style.color = "red";   // Negative profit
+          } else {
+            totalProfitInput.style.color = "black"; // Zero profit
+          }
+
+
+          // 🆕 Calculate Bill Profit
+          const billProfit = totalProfit - overallDiscount;
+          const billProfitInput = document.getElementById('billProfit');
+          billProfitInput.value = billProfit.toFixed(2);
+
+          // 🧠 Color Bill Profit also
+          if (billProfit > 0) {
+            billProfitInput.style.color = "green"; // Positive bill profit
+          } else if (billProfit < 0) {
+            billProfitInput.style.color = "red";   // Negative bill profit
+          } else {
+            billProfitInput.style.color = "black"; // Zero bill profit
+          }
+
+
+
+
+
+        }
+
+
+        // ✅ Load Cashiers from database
+        fetch('/api/users')
+          .then(response => response.json())
+          .then(users => {
+            const cashierDropdown = document.getElementById('cashierSelect');
+            users.forEach(user => {
+              const option = document.createElement('option');
+              option.value = user.username;
+              option.textContent = user.username;
+              cashierDropdown.appendChild(option);
+            });
+          })
+          .catch(err => console.error('Failed to load users:', err));
+
+
+
+        // ✅ Load Customers from "clients" table
+        fetch('/api/clients')
+          .then(response => response.json())
+          .then(clients => {
+            const customerDropdown = document.getElementById('customerSelect');
+            clients.forEach(client => {
+              const option = document.createElement('option');
+              option.value = client.name;
+              option.textContent = client.name;
+              customerDropdown.appendChild(option);
+            });
+          })
+          .catch(err => console.error('Failed to load clients:', err));
+
+
+
+        // Auto-generate invoice number, date and time
+        // Fetch latest invoice number from server and auto-generate new one
+        fetch('/api/invoice/latest')
+          .then(response => response.json())
+          .then(data => {
+            const latestNumber = data.latest || 0;
+            const newInvoiceNumber = latestNumber + 1;
+            const padded = String(newInvoiceNumber).padStart(6, '0');
+            document.getElementById('invoiceNo').textContent = 'MVL' + padded;
+          })
+          .catch(error => {
+            console.error('Failed to fetch invoice number:', error);
+            document.getElementById('invoiceNo').textContent = 'MVL000001'; // Fallback
+          });
+
+
+        const now = new Date();
+        document.getElementById('invoiceDate').textContent = now.toLocaleDateString();
+        document.getElementById('invoiceTime').textContent = now.toLocaleTimeString();
+
+
+
+
+
+
+
+
+        function printInvoice() {
+          const items = [];
+          const products = [];
+          let hasError = false;
+
+          document.querySelectorAll('#invoiceBody tr').forEach(row => {
+            const productName = row.dataset.productName;
+            const productId = row.dataset.productId;
+
+            if (!productName || !productId) {
+              hasError = true;
+              return;
+            }
+
+            items.push({
+              desc: productName,
+              qty: parseFloat(row.querySelector('.qty').value) || 0,
+              price: parseFloat(row.querySelector('.price').value) || 0,
+              disc: parseFloat(row.querySelector('.disc').value) || 0,
+              value: parseFloat(row.querySelector('.value').value) || 0,
+            });
+
+            products.push({
+              id: parseInt(productId),
+              quantity: parseFloat(row.querySelector('.qty').value) || 0,
+            });
+          });
+
+          if (hasError) {
+            alert('Please complete all product selections before printing!');
+            return;
+          }
+
+
+
+
+
+
+          const invoiceData = {
+            invoiceNo: document.getElementById('invoiceNo').textContent,
+            date: document.getElementById('invoiceDate').textContent,
+            time: document.getElementById('invoiceTime').textContent,
+            cashier: document.getElementById('cashierSelect').value,
+            customer: document.getElementById('customerSelect').value,
+            items,
+            grossTotal: parseFloat(document.getElementById('grossTotal').value) || 0,
+            itemDiscount: parseFloat(document.getElementById('itemDiscount').value) || 0,
+            overallDiscount: parseFloat(document.getElementById('overallDiscount').value) || 0,
+            netTotal: parseFloat(document.getElementById('netTotal').value) || 0,
+            cash: parseFloat(document.getElementById('cashInput').value) || 0,
+            change: parseFloat(document.getElementById('changeOutput').value) || 0,
+            billProfit: parseFloat(document.getElementById('billProfit').value) || 0,
+            products // 👈 new field for backend stock update
+          };
+
+          localStorage.setItem('invoiceData', JSON.stringify(invoiceData));
+
+          fetch('/api/invoice', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(invoiceData)
+          })
+            .then(response => response.json())
+            .then(result => {
+              if (result.success) {
+                console.log('Invoice saved successfully');
+              } else {
+                console.error('Failed to save invoice:', result.message);
+              }
+            })
+            .catch(error => {
+              console.error('Error saving invoice:', error);
+            });
+
+          // window.open('print-bill.html', '_blank');
+          window.location.href = 'print-bill.html';
+
+        }
+
+
+
+        const username = localStorage.getItem("loggedInUser") || "User";
+        document.getElementById("topbarUsername").innerText = username;
+
+        fetch('/api/user-info', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username })
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data.success && data.user.image) {
+              document.getElementById("topbarImage").src = data.user.image;
+            }
+          })
+          .catch(err => console.error("Error fetching topbar image:", err));
+
+
+
+
+
+
+
+
+
+
+
+
+
+        const notifWrapper = document.getElementById('notificationWrapper');
+        const notifDropdown = document.getElementById('notificationDropdown');
+        const notifBadge = document.getElementById('notificationBadge');
+        const notifList = document.getElementById('notificationList');
+
+        document.getElementById('notificationIcon').addEventListener('click', () => {
+          notifDropdown.classList.toggle('show');
+          if (notifDropdown.classList.contains('show')) {
+            hasPlayedSoundForCurrent = false;
+            localStorage.setItem("notifSoundPlayed", "false");
+            markNotificationsAsRead();
+          }
+        });
+
+        let lastNotifiedId = localStorage.getItem("lastNotifiedId") || 0;
+        let notifUnreadCount = 0;
+
+        function fetchNotifications() {
+          fetch('/api/notifications/unread-count')
+            .then(res => res.json())
+            .then(data => {
+              notifUnreadCount = data.count || 0;
+              notifBadge.style.display = notifUnreadCount > 0 ? 'inline' : 'none';
+              notifBadge.textContent = notifUnreadCount;
+            });
+
+          fetch('/api/notifications')
+            .then(res => res.json())
+            .then(data => {
+              notifList.innerHTML = '';
+              let latestNotifId = 0;
+              data.forEach(n => {
+                const item = document.createElement('div');
+                item.className = 'item';
+                item.textContent = `${n.message} (${new Date(n.created_at).toLocaleString()})`;
+                item.onclick = () => {
+                  if (n.type === 'add-client' || n.type === 'client_deleted' || n.type === 'client_updated') {
+                    window.location.href = 'client.html';
+                  } else if (n.type === 'add-product' || n.type === 'product_updated' || n.type === 'product_deleted') {
+                    window.location.href = 'Management.html';
+                  } else if (n.type === 'new-invoice' || n.type === 'bill_printed') {
+                    window.location.href = 'print-bill.html';
+                  } else if (n.type === 'login' || n.type === 'logout') {
+                    window.location.href = 'user.html';
+                  } else {
+                    window.location.href = 'dashboard.html';
+                  }
+                };
+                notifList.appendChild(item);
+                if (n.id > latestNotifId) latestNotifId = n.id;
+              });
+              if (latestNotifId > lastNotifiedId) {
+                document.getElementById("notifSound").play();
+                localStorage.setItem("lastNotifiedId", latestNotifId);
+              }
+            });
+        }
+
+        function markNotificationsAsRead() {
+          fetch('/api/notifications/mark-read', { method: 'POST' })
+            .then(() => fetchNotifications());
+        }
+
+        fetchNotifications();
+        setInterval(fetchNotifications, 30000);
+
+        document.addEventListener('click', function (e) {
+          if (!notifWrapper.contains(e.target)) {
+            notifDropdown.classList.remove('show');
+          }
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+        // ✅ LOW STOCK LOGIC
+        const lowStockWrapper = document.getElementById('lowStockWrapper');
+        const lowStockDropdown = document.getElementById('lowStockDropdown');
+        const lowStockBadge = document.getElementById('lowStockBadge');
+        const lowStockList = document.getElementById('lowStockList');
+
+        lowStockWrapper.addEventListener('click', () => {
+          lowStockDropdown.style.display = lowStockDropdown.style.display === 'block' ? 'none' : 'block';
+        });
+
+        function fetchLowStock() {
+          fetch('/api/low-stock')
+            .then(res => res.json())
+            .then(data => {
+              if (data.success && data.count > 0) {
+                const lastLowStockCount = parseInt(localStorage.getItem("lastLowStockCount") || 0);
+                if (data.count > lastLowStockCount) {
+                  document.getElementById("lowStockSound").play().catch(err => {
+                    console.warn("Low stock sound blocked by browser autoplay policy.");
+                  });
+                }
+                localStorage.setItem("lastLowStockCount", data.count);
+
+                lowStockBadge.textContent = data.count;
+                lowStockBadge.style.display = 'inline';
+
+                lowStockList.innerHTML = '';
+                const item = document.createElement('div');
+                item.className = 'item';
+                item.textContent = `Stock running low! 🚨 Please restock ${data.products.join(', ')} soon.`;
+                item.onclick = () => window.location.href = 'Management.html';
+                lowStockList.appendChild(item);
+              } else {
+                lowStockBadge.style.display = 'none';
+                lowStockDropdown.style.display = 'none';
+                lowStockList.innerHTML = '';
+              }
+            })
+            .catch(err => console.error("Failed to fetch low stock info:", err));
+        }
+
+        fetchLowStock();
+        setInterval(fetchLowStock, 30000);
+
+        document.addEventListener('click', function (e) {
+          if (!lowStockWrapper.contains(e.target)) {
+            lowStockDropdown.style.display = 'none';
+          }
+        });
+
+
+      </script>
+
+
+
+      <div class="footer-msg">
+        <p>SHOP SMART, DRIVE STRONG!</p>
+        <p>THANK YOU!</p>
+      </div>
+
+    </div> <!-- end of container -->
+  </div> <!-- end of content -->
+  <audio id="notifSound" src="audio/notification.mp3" preload="auto"></audio>
+
+  <!-- ✅ LOW STOCK AUDIO -->
+  <audio id="lowStockSound" src="audio/lowstock.mp3" preload="auto"></audio>
+
+
+
+</body>
+
+</html>
+
+
+<!-- this is discount manual value adding,if i want i can use again
+
+<td><input type="number" class="disc" value="0" oninput="calculateValue(this)"></td> -->

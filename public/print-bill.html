@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Customer Invoice</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+
+
+    body {
+      display: flex;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+
+
+    .topbar {
+      width: 100%;
+      height: 60px;
+      /* background: linear-gradient(90deg, #ff0000, #d16ba5, #fa9fb5, #fccde2, rgb(25, 25, 25)); */
+      background: linear-gradient(90deg, #182848, #4b6cb7, black);
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 20px;
+      font-weight: bold;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+
+
+
+    .sidebar {
+      /* width: 250px; */
+      width:240px;
+      height: calc(100vh - 60px);
+      background-color: #f8f9fa;
+      padding-top: 20px;
+      position: fixed;
+      top: 60px;
+      left: 0;
+    }
+
+
+
+
+
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: 0.3s;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+
+    .sidebar a:hover {
+      background-color: #e0e0e0;
+    }
+
+    .sidebar a.active {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: #fff;
+      /* border-radius: 20px; */
+      border-radius: 10px;
+    }
+
+    .content {
+      margin-left: 260px;
+      /* padding: 40px; */
+      flex-grow: 1;
+    }
+
+
+
+    .content {
+      margin-left: 260px;
+      margin-top: 80px;
+      padding-right: 20px;
+      height: calc(100vh - 120px);
+      overflow-y: auto;
+    }
+
+
+
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      padding: 40px;
+      background: #fff;
+      color: #000;
+    }
+
+    .invoice-box {
+      max-width: 600px;
+      margin: auto;
+      border: 1px solid #000;
+      padding: 30px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .invoice-box h2 {
+      text-align: center;
+      margin: 0 0 10px;
+    }
+
+    .line {
+      border-top: 1px dashed #000;
+      margin: 10px 0;
+    }
+
+    .items-header,
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: monospace;
+    }
+
+    .items-header {
+      font-weight: bold;
+      border-bottom: 1px solid #000;
+      padding-bottom: 5px;
+      margin-top: 10px;
+    }
+
+    .item-row {
+      border-bottom: 1px dotted #ccc;
+      padding: 2px 0;
+    }
+
+    .totals {
+      margin-top: 10px;
+    }
+
+    .totals div {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+
+    @media print {
+
+      body,
+      html {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+      }
+
+      .topbar,
+      .sidebar,
+      .print-btn {
+        display: none !important;
+      }
+
+      .content {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+      }
+
+      .invoice-box {
+        margin: auto;
+        box-shadow: none;
+        border: none;
+        width: 100% !important;
+      }
+    }
+
+
+
+
+
+
+    #notificationDropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      min-width: 250px;
+      max-height: 300px;
+      overflow-y: auto;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 2000;
+    }
+
+    #notificationDropdown.show {
+      display: block;
+    }
+
+    #notificationWrapper {
+      position: relative;
+    }
+
+    #notificationList .item {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #notificationList .item:hover {
+      background: #f2f2f2;
+    }
+
+
+
+
+
+    /* ✅ LOW STOCK DROPDOWN STYLE */
+    #lowStockDropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      min-width: 280px;
+      max-width: 300px;
+      white-space: normal;
+      word-break: break-word;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 2000;
+    }
+
+    #lowStockList .item {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #lowStockList .item:hover {
+      background: #f2f2f2;
+    }
+  </style>
+
+
+
+</head>
+
+<!-- <body> -->
+
+<!-- <body style="margin:0; padding:0; height:100vh; overflow:hidden;"> -->
+
+<body style="margin:0; padding:0; height:100vh; overflow:auto;">
+
+
+
+  <!-- Topbar Start -->
+  <!-- <div class="topbar">
+    <i class="fas fa-file-invoice me-2"></i> Marvel Autos — Bill Page
+  </div> -->
+
+  <div class="topbar d-flex justify-content-between align-items-center px-4">
+    <!-- <div>
+      <i class="fas fa-file-invoice me-2"></i> Marvel Autos — Bill Page
+    </div> -->
+
+
+    <div>
+      <img src="logo.png" alt="Marvel Autos Logo"
+        style="height:90px; width: auto;margin-left:-44px ;margin-right:-16px; object-fit: contain; vertical-align: middle;border-radius:8px;background-color:none;" />
+      <span style="font-size:20px;font-weight:600;">Bills</span>
+      <!-- <span style="font-size:18px;border:1px solid black;padding:10px;border-radius:8px;margin-left:50px;box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;"> Dashboard <i class="fas fa-home me-2"></i></span> -->
+
+    </div>
+    <!-- <div class="d-flex align-items-center gap-2" style="cursor:pointer;" onclick="window.location.href='user.html'">
+      <span id="topbarUsername" class="text-light fw-semibold"></span>
+      <img id="topbarImage" src="uimage/default.jpg" alt="Profile" class="rounded-circle" width="40" height="40"
+        style="object-fit: cover; border: 2px solid #fff;">
+    </div> -->
+
+
+
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <div style="cursor:pointer;" onclick="window.location.href='user.html'">
+        <span id="topbarUsername" class="text-light fw-semibold"></span>
+        <img id="topbarImage" src="uimage/default.jpg" alt="Profile" class="rounded-circle" width="40" height="40"
+          style="object-fit: cover; border: 2px solid #fff;">
+      </div>
+
+
+
+
+
+      <!-- ✅ LOW STOCK ICON -->
+      <div class="position-relative" id="lowStockWrapper" style="cursor:pointer;">
+        <i class="fas fa-box-open fs-5 text-warning" id="lowStockIcon"></i>
+        <span id="lowStockBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          style="font-size: 10px; display:none;">0</span>
+        <div id="lowStockDropdown" class="dropdown-menu dropdown-menu-end shadow">
+          <div class="dropdown-header fw-bold">Low Stock Alert</div>
+          <div id="lowStockList"></div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+      <!-- <div style="cursor:pointer;">
+        <i class="fas fa-bell fa-lg text-light"></i>
+      </div> -->
+
+
+
+
+      <div class="position-relative" style="cursor:pointer;" id="notificationWrapper">
+        <i class="fas fa-bell fs-5" id="notificationIcon"></i>
+        <span id="notificationBadge"
+          class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          style="font-size: 10px; display:none;">0</span>
+        <div id="notificationDropdown" class="dropdown-menu dropdown-menu-end shadow">
+          <div class="dropdown-header fw-bold">Notifications</div>
+          <div id="notificationList"></div>
+        </div>
+      </div>
+
+    </div>
+
+
+
+  </div>
+
+  <!-- Topbar End -->
+
+  <!-- Sidebar Start -->
+  <div class="sidebar">
+    <a href="/dashboard"><i class="fas fa-home me-2"></i> Dashboard</a>
+    <!-- <a href="/dashboard"> Dashboard</a> -->
+
+    <a href="/client"><i class="fas fa-users me-2"></i> Client Management</a>
+    <!-- <a href="/client"> Client Management</a> -->
+
+    <a href="/Management"><i class="fas fa-boxes-stacked me-2" style="padding-right:3px;"></i> Product Management</a>
+    <!-- <a href="/Management"> Product Management</a> -->
+
+    <a href="/invoice"><i class="fas fa-file-invoice-dollar me-2"  style="padding-right:9px;"></i> Invoice Management</a>
+    <!-- <a href="/invoice"> Invoice Management</a> -->
+
+    <a href="/print-bill" class="active"><i class="fas fa-file-invoice me-2" style="padding-right:9px;"></i> Bill Page</a>
+    <!-- <a href="/print-bill" class="active"> Bill Page</a> -->
+
+    <a href="/sales-history"><i class="fas fa-clock-rotate-left me-2"  style="padding-right:6px;"></i> Sales History</a>
+    <!-- <a href="/sales-history"> Sales History</a> -->
+
+    <a href="/sales-report"><i class="fas fa-chart-line me-2" style="padding-right:6px;"></i> Sales Report</a>
+    <!-- <a href="/sales-report"> Sales Report</a> -->
+
+    <a href="/finance"><i class="fas fa-coins me-2" style="padding-right:7px;"></i> Finance Management</a>
+    <!-- <a href="/finance"> Finance Management</a> -->
+
+    <!-- <a href="/notification"><i class="fas fa-bell me-2" style="padding-right:14px;"></i>Notification</a> -->
+    <!-- <a href="/notification">Notification</a> -->
+
+    <a href="/purchases"><i class="fas fa-cart-shopping me-2"  style="padding-right:9px;"></i>Purchases</a>
+    <!-- <a href="/purchases">Purchases</a> -->
+
+
+
+  </div>
+  <!-- Sidebar End -->
+
+
+
+
+  <div class="content">
+    <div class="container">
+
+
+
+      <!-- <button class="btn btn-primary print-btn" onclick="printInvoice()">🖨️ Print / Save as PDF</button> -->
+
+      <!-- Print Button -->
+      <div style="text-align: right; margin-bottom: 10px;">
+        <button class="btn btn-primary print-btn"
+          style="color:white;background-color: black;font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;"
+          onclick="printInvoice()">🖨️ Print Bill</button>
+      </div>
+      <!-- <div id="billOutput"></div> -->
+      <div class="invoice-box" id="billOutput"></div>
+
+
+
+      <script>
+
+
+        // function printInvoice() {
+        //   window.print();
+        // }
+
+
+
+        function printInvoice() {
+          const bill = JSON.parse(localStorage.getItem('invoiceData'));
+          if (!bill || !bill.invoiceNo) {
+            alert("Invoice data missing!");
+            return;
+          }
+
+          // 🛎️ Call backend to save notification
+          // fetch('/api/print-bill-notification', {
+          //   method: 'POST',
+          //   headers: { 'Content-Type': 'application/json' },
+          //   body: JSON.stringify({ invoiceNo: bill.invoiceNo })
+          // })
+
+
+          // 🛎️ Call backend to save notification (include username)
+          fetch('/api/print-bill-notification', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ invoiceNo: bill.invoiceNo, username })
+          })
+
+            .then(res => res.json())
+            .then(data => {
+              if (data.success) {
+                console.log("Print notification saved!");
+              } else {
+                console.warn("Failed to save print notification:", data.message);
+              }
+              window.print(); // print anyway
+            })
+            .catch(err => {
+              console.error("Error saving print notification:", err);
+              window.print(); // print anyway
+            });
+        }
+
+
+
+
+
+
+        const bill = JSON.parse(localStorage.getItem('invoiceData'));
+        if (!bill) {
+          document.getElementById("billOutput").innerText = "No invoice data found!";
+        } else {
+          const rows = bill.items.map(item => `
+        <div class="item-row">
+          <div style="width: 35%">${item.desc}</div>
+          <div style="width: 10%">${item.qty}</div>
+          <div style="width: 20%">${item.price.toFixed(2)}</div>
+          <div style="width: 15%">${item.disc.toFixed(0)}%</div>
+          <div style="width: 20%">${item.value.toFixed(2)}</div>
+        </div>`).join("");
+
+          const output = `
+        <h2>★ MARVEL AUTOS ★ </h2>
+        <div style="text-align: center;">PREMIUM CAR SPARE PARTS | EXPERT SOLUTIONS<br>NO 74/C, KANDY ROAD,GELIOYA<br>TEL:0768896422</div>
+  
+        <div class="line"></div>
+        <div><strong>INVOICE No</strong>: ${bill.invoiceNo}</div>
+        <div><strong>Date</strong>: ${bill.date}</div>
+        <div><strong>Time</strong>: ${bill.time}</div>
+        <div><strong>Cashier</strong>: ${bill.cashier}</div>
+        <div><strong>Customer</strong>: ${bill.customer}</div>
+        <div class="line"></div>
+  
+        <div class="items-header">
+          <div style="width: 35%">Desc</div>
+          <div style="width: 10%">Qty</div>
+          <div style="width: 20%">Price</div>
+          <div style="width: 15%">Disc%</div>
+          <div style="width: 20%">Value</div>
+        </div>
+        ${rows}
+  
+        <div class="totals">
+          <div><strong>Gross Total</strong> <span>${bill.grossTotal.toFixed(2)}</span></div>
+          <div><strong>Item Discount</strong> <span>${bill.itemDiscount.toFixed(2)}</span></div>
+          <div><strong>Overall Discount</strong> <span>${bill.overallDiscount.toFixed(2)}</span></div>
+          <div><strong>Net Total</strong> <span>${bill.netTotal.toFixed(2)}</span></div>
+          <div><strong>CASH</strong> <span>${bill.cash.toFixed(2)}</span></div>
+          <div><strong>CHANGE</strong> <span>${bill.change.toFixed(2)}</span></div>
+        </div>
+  
+        <div class="line"></div>
+        <div class="footer">
+          SHOP SMART, DRIVE STRONG!<br>
+          THANK YOU!
+        </div>
+      `;
+
+          document.getElementById("billOutput").innerHTML = output;
+        }
+
+
+
+        const username = localStorage.getItem("loggedInUser") || "User";
+        document.getElementById("topbarUsername").innerText = username;
+
+        fetch('/api/user-info', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username })
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data.success && data.user.image) {
+              document.getElementById("topbarImage").src = data.user.image;
+            }
+          })
+          .catch(err => console.error("Error fetching topbar image:", err));
+
+
+
+
+
+
+
+
+
+        const notifWrapper = document.getElementById('notificationWrapper');
+        const notifDropdown = document.getElementById('notificationDropdown');
+        const notifBadge = document.getElementById('notificationBadge');
+        const notifList = document.getElementById('notificationList');
+
+        document.getElementById('notificationIcon').addEventListener('click', () => {
+          notifDropdown.classList.toggle('show');
+          if (notifDropdown.classList.contains('show')) {
+            localStorage.setItem("notifSoundPlayed", "false");
+            markNotificationsAsRead();
+          }
+        });
+
+        let lastNotifiedId = localStorage.getItem("lastNotifiedId") || 0;
+
+        function fetchNotifications() {
+          fetch('/api/notifications/unread-count')
+            .then(res => res.json())
+            .then(data => {
+              const count = data.count || 0;
+              notifBadge.style.display = count > 0 ? 'inline' : 'none';
+              notifBadge.textContent = count;
+            });
+
+          fetch('/api/notifications')
+            .then(res => res.json())
+            .then(data => {
+              notifList.innerHTML = '';
+              let latestNotifId = 0;
+              data.forEach(n => {
+                const item = document.createElement('div');
+                item.className = 'item';
+                item.textContent = `${n.message} (${new Date(n.created_at).toLocaleString()})`;
+                item.onclick = () => {
+                  if (n.type === 'add-client' || n.type === 'client_deleted' || n.type === 'client_updated') {
+                    window.location.href = 'client.html';
+                  } else if (n.type === 'add-product' || n.type === 'product_updated' || n.type === 'product_deleted') {
+                    window.location.href = 'Management.html';
+                  } else if (n.type === 'new-invoice' || n.type === 'bill_printed') {
+                    window.location.href = 'print-bill.html';
+                  } else if (n.type === 'login' || n.type === 'logout') {
+                    window.location.href = 'user.html';
+                  } else {
+                    window.location.href = 'dashboard.html';
+                  }
+                };
+                notifList.appendChild(item);
+                if (n.id > latestNotifId) latestNotifId = n.id;
+              });
+
+              if (latestNotifId > lastNotifiedId) {
+                const audio = document.getElementById("notifSound");
+                audio.currentTime = 0;
+                audio.play().catch(err => console.warn("Autoplay blocked:", err));
+                localStorage.setItem("lastNotifiedId", latestNotifId);
+              }
+            });
+        }
+
+        function markNotificationsAsRead() {
+          fetch('/api/notifications/mark-read', { method: 'POST' }).then(fetchNotifications);
+        }
+
+        fetchNotifications();
+        setInterval(fetchNotifications, 30000);
+
+        document.addEventListener('click', function (e) {
+          if (!notifWrapper.contains(e.target)) {
+            notifDropdown.classList.remove('show');
+          }
+        });
+
+
+
+
+
+
+
+
+
+        // ✅ LOW STOCK LOGIC
+        const lowStockWrapper = document.getElementById('lowStockWrapper');
+        const lowStockDropdown = document.getElementById('lowStockDropdown');
+        const lowStockBadge = document.getElementById('lowStockBadge');
+        const lowStockList = document.getElementById('lowStockList');
+
+        lowStockWrapper.addEventListener('click', () => {
+          lowStockDropdown.style.display = lowStockDropdown.style.display === 'block' ? 'none' : 'block';
+        });
+
+        function fetchLowStock() {
+          fetch('/api/low-stock')
+            .then(res => res.json())
+            .then(data => {
+              if (data.success && data.count > 0) {
+                const lastLowStockCount = parseInt(localStorage.getItem("lastLowStockCount") || 0);
+                if (data.count > lastLowStockCount) {
+                  document.getElementById("lowStockSound").play().catch(err => {
+                    console.warn("Low stock sound blocked by browser autoplay policy.");
+                  });
+                }
+                localStorage.setItem("lastLowStockCount", data.count);
+
+                lowStockBadge.textContent = data.count;
+                lowStockBadge.style.display = 'inline';
+
+                lowStockList.innerHTML = '';
+                const item = document.createElement('div');
+                item.className = 'item';
+                item.textContent = `Stock running low! 🚨 Please restock ${data.products.join(', ')} soon.`;
+                item.onclick = () => window.location.href = 'Management.html';
+                lowStockList.appendChild(item);
+              } else {
+                lowStockBadge.style.display = 'none';
+                lowStockDropdown.style.display = 'none';
+                lowStockList.innerHTML = '';
+              }
+            })
+            .catch(err => console.error("Failed to fetch low stock info:", err));
+        }
+
+        fetchLowStock();
+        setInterval(fetchLowStock, 30000);
+
+        document.addEventListener('click', function (e) {
+          if (!lowStockWrapper.contains(e.target)) {
+            lowStockDropdown.style.display = 'none';
+          }
+        });
+
+
+
+
+
+      </script>
+
+    </div> <!-- end of container -->
+  </div> <!-- end of content -->
+  <audio id="notifSound" src="audio/notification.mp3" preload="auto"></audio>
+
+  <!-- ✅ LOW STOCK AUDIO -->
+  <audio id="lowStockSound" src="audio/lowstock.mp3" preload="auto"></audio>
+
+
+
+</body>
+
+</html>

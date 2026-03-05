@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f4f4f4;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow: hidden;
+    }
+
+    body.dark-mode {
+      background-color: #1a1a1a;
+      color: #e0e0e0;
+    }
+
+    .topbar {
+      width: 100%;
+      height: 60px;
+      background: linear-gradient(90deg, #182848, #4b6cb7, black);
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 20px;
+      font-weight: bold;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar {
+      width: 240px;
+      height: calc(100vh - 60px);
+      background-color: #f8f9fa;
+      padding-top: 20px;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      transition: background-color 0.3s ease;
+      overflow-y: auto;
+    }
+
+    body.dark-mode .sidebar {
+      background-color: #2d2d2d;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    body.dark-mode .sidebar a {
+      color: #e0e0e0;
+    }
+
+    .sidebar a:hover {
+      background-color: #e0e0e0;
+    }
+
+    body.dark-mode .sidebar a:hover {
+      background-color: #3d3d3d;
+    }
+
+    .sidebar a.active {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: #fff;
+      border-radius: 10px;
+    }
+
+    body.dark-mode .sidebar a.active {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: #fff;
+    }
+
+    .content {
+      margin-left: 260px;
+      margin-top: 60px;
+      padding: 30px;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+      transition: background-color 0.3s ease;
+    }
+
+    body.dark-mode .content {
+      background-color: #1a1a1a;
+    }
+
+    .dark-mode-btn {
+      background: transparent;
+      border: none;
+      color: white;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .dark-mode-btn:hover {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+
+    #notificationDropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      min-width: 250px;
+      max-height: 300px;
+      overflow-y: auto;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 2000;
+    }
+
+    body.dark-mode #notificationDropdown {
+      background: #2d2d2d;
+      border-color: #444;
+      color: #e0e0e0;
+    }
+
+    #notificationDropdown.show {
+      display: block;
+    }
+
+    #notificationWrapper {
+      position: relative;
+    }
+
+    #notificationList .item {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #notificationList .item:hover {
+      background: #f2f2f2;
+    }
+
+    body.dark-mode #notificationList .item:hover {
+      background: #3d3d3d;
+    }
+
+    #lowStockDropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      min-width: 280px;
+      max-width: 300px;
+      white-space: normal;
+      word-break: break-word;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 2000;
+    }
+
+    body.dark-mode #lowStockDropdown {
+      background: #2d2d2d;
+      border-color: #444;
+      color: #e0e0e0;
+    }
+
+    #lowStockList .item {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #lowStockList .item:hover {
+      background: #f2f2f2;
+    }
+
+    body.dark-mode #lowStockList .item:hover {
+      background: #3d3d3d;
+    }
+
+    .dropdown-header {
+      padding: 8px 12px;
+      font-weight: bold;
+      border-bottom: 1px solid #ddd;
+    }
+
+    body.dark-mode .dropdown-header {
+      border-bottom-color: #444;
+    }
+
+    /* Dark mode card styles */
+    body.dark-mode .card {
+      background-color: #2d2d2d;
+      color: #e0e0e0;
+      border-color: #444;
+    }
+
+    body.dark-mode .table {
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .table-hover tbody tr:hover {
+      background-color: #3d3d3d;
+      color: #ffffff;
+    }
+
+    body.dark-mode .table-light {
+      background-color: #3d3d3d;
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .table-warning {
+      background-color: #5a4a1a;
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .table-danger {
+      background-color: #5a1a1a;
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .list-group-item {
+      background-color: #2d2d2d;
+      color: #e0e0e0;
+      border-color: #444;
+    }
+
+    body.dark-mode .text-muted {
+      color: #999 !important;
+    }
+
+    body.dark-mode .border-warning {
+      border-color: #856404 !important;
+    }
+
+    body.dark-mode .border-danger {
+      border-color: #721c24 !important;
+    }
+
+    /* Greeting text color */
+    #greeting {
+      color: #333;
+    }
+
+    body.dark-mode #greeting {
+      color: #e0e0e0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar d-flex justify-content-between align-items-center">
+    <div>
+      <img src="logo.png" alt="Marvel Autos Logo"
+        style="height:90px; width: auto;margin-left:-50px ;margin-right:-16px; object-fit: contain; vertical-align: middle;border-radius:8px;background-color:none;" />
+      <span style="font-size:20px;font-weight:600;">Dashboard</span>
+    </div>
+
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <button class="dark-mode-btn" onclick="toggleDarkMode()">
+        <i class="bi bi-brightness-high-fill"></i>
+      </button>
+
+      <div style="cursor:pointer;" onclick="window.location.href='user.html'">
+        <span id="topbarUsername" class="text-light fw-semibold"></span>
+        <img id="topbarImage" src="uimage/default.jpg" alt="Profile" class="rounded-circle" width="40" height="40"
+          style="object-fit: cover; border: 2px solid #fff;">
+      </div>
+
+      <div class="position-relative" id="lowStockWrapper" style="cursor:pointer;">
+        <i class="fas fa-box-open fs-5 text-warning" id="lowStockIcon"></i>
+        <span id="lowStockBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          style="font-size: 10px; display:none;">0</span>
+        <div id="lowStockDropdown" class="dropdown-menu dropdown-menu-end shadow">
+          <div class="dropdown-header fw-bold">Low Stock Alert</div>
+          <div id="lowStockList"></div>
+        </div>
+      </div>
+
+      <div style="cursor:pointer;">
+        <div class="position-relative" id="notificationWrapper">
+          <i class="fas fa-bell fs-5 text-light" id="notificationIcon"></i>
+          <span id="notificationBadge"
+            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+            style="font-size: 10px; display:none;">0</span>
+          <div id="notificationDropdown" class="dropdown-menu dropdown-menu-end shadow">
+            <div class="dropdown-header fw-bold">Notifications</div>
+            <div id="notificationList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <a href="/dashboard" class="active"><i class="fas fa-home me-2"></i> Dashboard</a>
+    <a href="/client"><i class="fas fa-users me-2"></i> Client Management</a>
+    <a href="/Management"><i class="fas fa-boxes-stacked me-2" style="padding-right:7px;"></i>Product Management</a>
+    <a href="/invoice"><i class="fas fa-file-invoice-dollar me-2" style="padding-right:9px;"></i> Invoice
+      Management</a>
+    <a href="/print-bill"><i class="fas fa-file-invoice me-2" style="padding-right:9px;"></i> Bill</a>
+    <a href="/sales-history"><i class="fas fa-clock-rotate-left me-2" style="padding-right:6px;"></i> Sales
+      History</a>
+    <a href="/sales-report"><i class="fas fa-chart-line me-2" style="padding-right:6px;"></i> Sales Report</a>
+    <a href="/finance"><i class="fas fa-coins me-2" style="padding-right:7px;"></i> Finance Management</a>
+    <!-- <a href="/notification"><i class="fas fa-bell me-2" style="padding-right:14px;"></i>Notification</a> -->
+    <a href="/purchases"><i class="fas fa-cart-shopping me-2" style="padding-right:9px;"></i>Purchases</a>
+  </div>
+
+  <div class="content">
+    <div id="greeting" class="mb-4" style="font-size: 24px; font-weight: bold;"></div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="card text-white bg-primary shadow">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="card-title mb-1"> Total Products</h6>
+                <h3 class="mb-0" id="totalProducts">0</h3>
+                <small>Stock Value: Rs <span id="stockValue">0</span></small>
+              </div>
+              <i class="fas fa-box fa-3x opacity-50"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-white bg-success shadow">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="card-title mb-1"> Total Clients</h6>
+                <h3 class="mb-0" id="totalClients">0</h3>
+                <small>Registered customers</small>
+              </div>
+              <i class="fas fa-users fa-3x opacity-50"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-white bg-info shadow">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="card-title mb-1"> Today's Sales</h6>
+                <h3 class="mb-0">Rs <span id="todaySales">0</span></h3>
+                <small>Total revenue today</small>
+              </div>
+              <i class="fas fa-shopping-cart fa-3x opacity-50"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-white bg-warning shadow">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="card-title mb-1"> Today's Profit</h6>
+                <h3 class="mb-0">Rs <span id="todayProfit">0</span></h3>
+                <small>Net profit today</small>
+              </div>
+              <i class="fas fa-dollar-sign fa-3x opacity-50"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-white bg-danger shadow">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="card-title mb-1"> Low Stock Items</h6>
+                <h3 class="mb-0" id="lowStockCount">0</h3>
+                <small>Products need restock</small>
+              </div>
+              <i class="fas fa-exclamation-triangle fa-3x opacity-50"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-white bg-secondary shadow">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="card-title mb-1"> Pending Purchases</h6>
+                <h3 class="mb-0" id="pendingPurchases">0</h3>
+                <small>Awaiting stock entry</small>
+              </div>
+              <i class="fas fa-clock fa-3x opacity-50"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12">
+        <div class="card shadow">
+          <div class="card-body">
+            <h5 class="card-title mb-3"> Sales Trend (Last 7 Days)</h5>
+            <canvas id="salesTrendChart" style="max-height: 300px;"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <div class="card shadow">
+          <div class="card-body">
+            <h5 class="card-title mb-3"> Top 5 Selling Products (Last 30 Days)</h5>
+            <canvas id="topProductsChart" style="max-height: 300px;"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow">
+          <div class="card-body">
+            <h5 class="card-title mb-3"> Product Details</h5>
+            <div id="topProductsList" style="max-height: 300px; overflow-y: auto;">
+              <p class="text-muted">Loading...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12">
+        <div class="card shadow">
+          <div class="card-body">
+            <h5 class="card-title mb-3"> Recent Invoices (Last 5)</h5>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Invoice No</th>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="recentInvoicesBody">
+                  <tr>
+                    <td colspan="4" class="text-center text-muted">Loading...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12">
+        <div class="card shadow border-warning">
+          <div class="card-body">
+            <h5 class="card-title mb-3"> Products Expiring Soon (Next 30 Days)</h5>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-warning">
+                  <tr>
+                    <th>Product Name</th>
+                    <th>Product Code</th>
+                    <th>Batch No</th>
+                    <th>Stock</th>
+                    <th>Expiry Date</th>
+                    <th>Days Left</th>
+                  </tr>
+                </thead>
+                <tbody id="expiringProductsBody">
+                  <tr>
+                    <td colspan="6" class="text-center text-muted">Loading...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12">
+        <div class="card shadow border-danger">
+          <div class="card-body">
+            <h5 class="card-title mb-3"> Out of Stock Products</h5>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-danger">
+                  <tr>
+                    <th>Product Name</th>
+                    <th>Product Code</th>
+                    <th>Batch No</th>
+                    <th>Price</th>
+                    <th>Expiry Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="outOfStockBody">
+                  <tr>
+                    <td colspan="6" class="text-center text-muted">Loading...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        let mode = document.body.classList.contains("dark-mode") ? "dark" : "light";
+        localStorage.setItem("theme", mode);
+      }
+
+      function getGreeting() {
+        const now = new Date();
+        const hour = now.getHours();
+        if (hour >= 5 && hour < 12) return "Good Morning";
+        if (hour >= 12 && hour < 17) return "Good Afternoon";
+        if (hour >= 17 && hour < 21) return "Good Evening";
+        return "Good Night";
+      }
+
+      const username = localStorage.getItem("loggedInUser") || "User";
+      document.getElementById("greeting").innerText = `${getGreeting()}, ${username}!`;
+      document.getElementById("topbarUsername").innerText = username;
+
+      // Load dark mode preference
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+      }
+
+      fetch('/api/user-info', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username })
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success && data.user.image) {
+            document.getElementById("topbarImage").src = data.user.image;
+          }
+        })
+        .catch(err => console.error("Error fetching topbar image:", err));
+
+      const notifWrapper = document.getElementById('notificationWrapper');
+      const notifDropdown = document.getElementById('notificationDropdown');
+      const notifBadge = document.getElementById('notificationBadge');
+      const notifList = document.getElementById('notificationList');
+
+      document.getElementById('notificationIcon').addEventListener('click', () => {
+        notifDropdown.classList.toggle('show');
+        if (notifDropdown.classList.contains('show')) {
+          hasPlayedSoundForCurrent = false;
+          localStorage.setItem("notifSoundPlayed", "false");
+          markNotificationsAsRead();
+        }
+      });
+
+      let lastNotifiedId = localStorage.getItem("lastNotifiedId") || 0;
+      let notifUnreadCount = 0;
+
+      function fetchNotifications() {
+        fetch('/api/notifications/unread-count')
+          .then(res => res.json())
+          .then(data => {
+            notifUnreadCount = data.count || 0;
+            if (notifUnreadCount > 0) {
+              notifBadge.style.display = 'inline';
+              notifBadge.textContent = notifUnreadCount;
+            } else {
+              notifBadge.style.display = 'none';
+            }
+          });
+
+        fetch('/api/notifications')
+          .then(res => res.json())
+          .then(data => {
+            notifList.innerHTML = '';
+            let latestNotifId = 0;
+            data.forEach(n => {
+              const item = document.createElement('div');
+              item.className = 'item';
+              item.textContent = `${n.message} (${new Date(n.created_at).toLocaleString()})`;
+              item.onclick = () => {
+                if (n.type === 'add-client' || n.type === 'client_deleted' || n.type === 'client_updated') {
+                  window.location.href = 'client.html';
+                } else if (n.type === 'add-product' || n.type === 'product_updated' || n.type === 'product_deleted') {
+                  window.location.href = 'Management.html';
+                } else if (n.type === 'new-invoice' || n.type === 'bill_printed') {
+                  window.location.href = 'print-bill.html';
+                } else if (n.type === 'login' || n.type === 'logout') {
+                  window.location.href = 'user.html';
+                } else {
+                  window.location.href = 'dashboard.html';
+                }
+              };
+              notifList.appendChild(item);
+              if (n.id > latestNotifId) {
+                latestNotifId = n.id;
+              }
+            });
+            if (latestNotifId > lastNotifiedId) {
+              document.getElementById("notifSound").play();
+              localStorage.setItem("lastNotifiedId", latestNotifId);
+            }
+          });
+      }
+
+      function markNotificationsAsRead() {
+        fetch('/api/notifications/mark-read', { method: 'POST' })
+          .then(() => fetchNotifications());
+      }
+
+      fetchNotifications();
+      setInterval(fetchNotifications, 30000);
+
+      function fetchDashboardStats() {
+        fetch('/api/dashboard/stats')
+          .then(res => res.json())
+          .then(data => {
+            document.getElementById('totalProducts').textContent = data.totalProducts || 0;
+            document.getElementById('stockValue').textContent = (data.totalStockValue || 0).toFixed(2);
+            document.getElementById('totalClients').textContent = data.totalClients || 0;
+            document.getElementById('todaySales').textContent = (data.todaySales || 0).toFixed(2);
+            document.getElementById('todayProfit').textContent = (data.todayProfit || 0).toFixed(2);
+            document.getElementById('lowStockCount').textContent = data.lowStockCount || 0;
+            document.getElementById('pendingPurchases').textContent = data.pendingPurchases || 0;
+          })
+          .catch(err => console.error('Failed to fetch dashboard stats:', err));
+      }
+
+      fetchDashboardStats();
+      setInterval(fetchDashboardStats, 30000);
+
+      let salesChart = null;
+
+      function fetchSalesTrend() {
+        fetch('/api/dashboard/sales-trend')
+          .then(res => res.json())
+          .then(data => {
+            const labels = data.map(d => {
+              const date = new Date(d.date);
+              return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            });
+            const sales = data.map(d => d.sales);
+
+            if (salesChart) {
+              salesChart.destroy();
+            }
+
+            const ctx = document.getElementById('salesTrendChart').getContext('2d');
+            salesChart = new Chart(ctx, {
+              type: 'line',
+              data: {
+                labels: labels,
+                datasets: [{
+                  label: 'Sales (Rs)',
+                  data: sales,
+                  borderColor: '#4b6cb7',
+                  backgroundColor: 'rgba(75, 108, 183, 0.1)',
+                  tension: 0.4,
+                  fill: true,
+                  pointRadius: 5,
+                  pointHoverRadius: 7
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: {
+                    display: false
+                  },
+                  tooltip: {
+                    callbacks: {
+                      label: function (context) {
+                        return 'Sales: Rs ' + context.parsed.y.toFixed(2);
+                      }
+                    }
+                  }
+                },
+                scales: {
+                  y: {
+                    beginAtZero: true,
+                    ticks: {
+                      callback: function (value) {
+                        return 'Rs ' + value.toLocaleString();
+                      }
+                    }
+                  }
+                }
+              }
+            });
+          })
+          .catch(err => console.error('Failed to fetch sales trend:', err));
+      }
+
+      fetchSalesTrend();
+      setInterval(fetchSalesTrend, 30000);
+
+      let topProductsChart = null;
+
+      function fetchTopProducts() {
+        fetch('/api/dashboard/top-products')
+          .then(res => res.json())
+          .then(data => {
+            if (data.length === 0) {
+              document.getElementById('topProductsList').innerHTML = '<p class="text-muted">No sales data available</p>';
+              return;
+            }
+
+            const labels = data.map(p => p.product_name);
+            const sales = data.map(p => parseFloat(p.total_sales));
+            const quantities = data.map(p => p.total_quantity);
+
+            if (topProductsChart) {
+              topProductsChart.destroy();
+            }
+
+            const ctx = document.getElementById('topProductsChart').getContext('2d');
+            topProductsChart = new Chart(ctx, {
+              type: 'pie',
+              data: {
+                labels: labels,
+                datasets: [{
+                  data: sales,
+                  backgroundColor: [
+                    '#4b6cb7',
+                    '#28a745',
+                    '#ffc107',
+                    '#dc3545',
+                    '#17a2b8'
+                  ],
+                  borderWidth: 2,
+                  borderColor: '#fff'
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: {
+                    position: 'bottom',
+                    labels: {
+                      boxWidth: 15,
+                      padding: 10
+                    }
+                  },
+                  tooltip: {
+                    callbacks: {
+                      label: function (context) {
+                        const label = context.label || '';
+                        const value = context.parsed || 0;
+                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                        const percentage = ((value / total) * 100).toFixed(1);
+                        return label + ': Rs ' + value.toFixed(2) + ' (' + percentage + '%)';
+                      }
+                    }
+                  }
+                }
+              }
+            });
+
+            let listHtml = '<div class="list-group list-group-flush">';
+            data.forEach((product, index) => {
+              const colors = ['#4b6cb7', '#28a745', '#ffc107', '#dc3545', '#17a2b8'];
+              listHtml += `
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <span style="display:inline-block; width:12px; height:12px; background:${colors[index]}; border-radius:50%; margin-right:8px;"></span>
+                    <strong>${product.product_name}</strong>
+                  </div>
+                  <div class="text-end">
+                    <small class="text-muted d-block">Qty: ${product.total_quantity}</small>
+                    <strong class="text-success">Rs ${parseFloat(product.total_sales).toFixed(2)}</strong>
+                  </div>
+                </div>
+              `;
+            });
+            listHtml += '</div>';
+            document.getElementById('topProductsList').innerHTML = listHtml;
+          })
+          .catch(err => console.error('Failed to fetch top products:', err));
+      }
+
+      fetchTopProducts();
+      setInterval(fetchTopProducts, 30000);
+
+      function fetchRecentInvoices() {
+        fetch('/api/dashboard/recent-invoices')
+          .then(res => res.json())
+          .then(data => {
+            const tbody = document.getElementById('recentInvoicesBody');
+
+            if (data.length === 0) {
+              tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">No invoices found</td></tr>';
+              return;
+            }
+
+            let html = '';
+            data.forEach(invoice => {
+              const invoiceDate = new Date(invoice.created_at);
+              const now = new Date();
+              const diffMs = now - invoiceDate;
+              const diffMins = Math.floor(diffMs / 60000);
+              const diffHours = Math.floor(diffMs / 3600000);
+              const diffDays = Math.floor(diffMs / 86400000);
+
+              let timeAgo = '';
+              if (diffMins < 1) {
+                timeAgo = 'Just now';
+              } else if (diffMins < 60) {
+                timeAgo = diffMins + ' min' + (diffMins > 1 ? 's' : '') + ' ago';
+              } else if (diffHours < 24) {
+                timeAgo = diffHours + ' hour' + (diffHours > 1 ? 's' : '') + ' ago';
+              } else {
+                timeAgo = diffDays + ' day' + (diffDays > 1 ? 's' : '') + ' ago';
+              }
+
+              html += `
+                <tr>
+                  <td><strong class="text-primary">${invoice.invoice_number}</strong></td>
+                  <td>${invoice.customer}</td>
+                  <td><strong class="text-success">Rs ${parseFloat(invoice.net_total).toFixed(2)}</strong></td>
+                  <td><small class="text-muted">${timeAgo}</small></td>
+                </tr>
+              `;
+            });
+
+            tbody.innerHTML = html;
+          })
+          .catch(err => console.error('Failed to fetch recent invoices:', err));
+      }
+
+      fetchRecentInvoices();
+      setInterval(fetchRecentInvoices, 30000);
+
+      function fetchExpiringProducts() {
+        fetch('/api/dashboard/expiring-products')
+          .then(res => res.json())
+          .then(data => {
+            const tbody = document.getElementById('expiringProductsBody');
+
+            if (data.length === 0) {
+              tbody.innerHTML = '<tr><td colspan="6" class="text-center text-success"> No products expiring in the next 30 days</td></tr>';
+              return;
+            }
+
+            let html = '';
+            data.forEach(product => {
+              const expiryDate = new Date(product.expiry_date);
+              const formattedDate = expiryDate.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+              });
+
+              const daysLeft = product.days_until_expiry;
+              let urgencyClass = '';
+              let urgencyIcon = '';
+
+              if (daysLeft <= 7) {
+                urgencyClass = 'text-danger fw-bold';
+                urgencyIcon = '🚨';
+              } else if (daysLeft <= 15) {
+                urgencyClass = 'text-warning fw-bold';
+                urgencyIcon = '⚠️';
+              } else {
+                urgencyClass = 'text-muted';
+                urgencyIcon = '📅';
+              }
+
+              html += `
+                <tr>
+                  <td>${product.name}</td>
+                  <td><span class="badge bg-secondary">${product.product_code}</span></td>
+                  <td><span class="badge bg-info">${product.batch_no || 'N/A'}</span></td>
+                  <td><strong>${product.stock}</strong> pcs</td>
+                  <td>${formattedDate}</td>
+                  <td class="${urgencyClass}">${urgencyIcon} ${daysLeft} day${daysLeft > 1 ? 's' : ''}</td>
+                </tr>
+              `;
+            });
+
+            tbody.innerHTML = html;
+          })
+          .catch(err => console.error('Failed to fetch expiring products:', err));
+      }
+
+      fetchExpiringProducts();
+      setInterval(fetchExpiringProducts, 30000);
+
+      function fetchOutOfStock() {
+        fetch('/api/dashboard/out-of-stock')
+          .then(res => res.json())
+          .then(data => {
+            const tbody = document.getElementById('outOfStockBody');
+
+            if (data.length === 0) {
+              tbody.innerHTML = '<tr><td colspan="6" class="text-center text-success">✅ All products are in stock!</td></tr>';
+              return;
+            }
+
+            let html = '';
+            data.forEach(product => {
+              let expiryStatus = 'N/A';
+              let expiryBadge = 'secondary';
+
+              if (product.expiry_date) {
+                const expiryDate = new Date(product.expiry_date);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                expiryDate.setHours(0, 0, 0, 0);
+
+                const formattedDate = expiryDate.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric'
+                });
+
+                if (expiryDate < today) {
+                  expiryStatus = `${formattedDate} (Expired)`;
+                  expiryBadge = 'danger';
+                } else {
+                  expiryStatus = formattedDate;
+                  expiryBadge = 'warning';
+                }
+              }
+
+              html += `
+                <tr>
+                  <td>${product.name}</td>
+                  <td><span class="badge bg-secondary">${product.product_code}</span></td>
+                  <td><span class="badge bg-info">${product.batch_no || 'N/A'}</span></td>
+                  <td><strong>Rs ${parseFloat(product.price).toFixed(2)}</strong></td>
+                  <td><span class="badge bg-${expiryBadge}">${expiryStatus}</span></td>
+                  <td><span class="badge bg-danger">Out of Stock</span></td>
+                </tr>
+              `;
+            });
+
+            tbody.innerHTML = html;
+          })
+          .catch(err => console.error('Failed to fetch out of stock products:', err));
+      }
+
+      fetchOutOfStock();
+      setInterval(fetchOutOfStock, 30000);
+
+      const lowStockWrapper = document.getElementById('lowStockWrapper');
+      const lowStockDropdown = document.getElementById('lowStockDropdown');
+      const lowStockBadge = document.getElementById('lowStockBadge');
+      const lowStockList = document.getElementById('lowStockList');
+
+      lowStockWrapper.addEventListener('click', () => {
+        lowStockDropdown.style.display = lowStockDropdown.style.display === 'block' ? 'none' : 'block';
+      });
+
+      function fetchLowStock() {
+        fetch('/api/low-stock')
+          .then(res => res.json())
+          .then(data => {
+            if (data.success && data.count > 0) {
+              const lastLowStockCount = parseInt(localStorage.getItem("lastLowStockCount") || 0);
+              if (data.count > lastLowStockCount) {
+                document.getElementById("lowStockSound").play().catch(err => {
+                  console.warn("Low stock sound blocked by browser autoplay policy.");
+                });
+              }
+              localStorage.setItem("lastLowStockCount", data.count);
+
+              lowStockBadge.textContent = data.count;
+              lowStockBadge.style.display = 'inline';
+
+              lowStockList.innerHTML = '';
+              const item = document.createElement('div');
+              item.className = 'item';
+              item.textContent = `Stock running low! 🚨 Please restock ${data.products.join(', ')} soon.`;
+              item.onclick = () => {
+                window.location.href = 'Management.html';
+              };
+              lowStockList.appendChild(item);
+            } else {
+              lowStockBadge.style.display = 'none';
+              lowStockDropdown.style.display = 'none';
+              lowStockList.innerHTML = '';
+            }
+          })
+          .catch(err => {
+            console.error("Failed to fetch low stock info:", err);
+          });
+      }
+
+      fetchLowStock();
+      setInterval(fetchLowStock, 30000);
+
+      document.addEventListener('click', function (e) {
+        if (!lowStockWrapper.contains(e.target)) {
+          lowStockDropdown.style.display = 'none';
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!notifWrapper.contains(e.target)) {
+          notifDropdown.classList.remove('show');
+        }
+      });
+    </script>
+  </div>
+
+  <audio id="notifSound" src="audio/notification.mp3" preload="auto"></audio>
+  <audio id="lowStockSound" src="audio/lowstock.mp3" preload="auto"></audio>
+
+</body>
+
+</html>

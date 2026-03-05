@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Client</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+
+    .topbar {
+      width: 100%;
+      height: 60px;
+      /* background: linear-gradient(90deg, #182848, #4b6cb7); */
+      background: linear-gradient(90deg, #283e51, #485563);
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 20px;
+      font-weight: bold;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .container {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+      margin: 100px auto 0;
+      margin-top: 50px;
+      /* spacing for topbar */
+    }
+
+    h2 {
+      text-align: center;
+      color: #333333;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+
+    main {
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      overflow-y: auto;
+      padding: 20px 0;
+    }
+
+
+
+
+
+
+    /* Notification dropdown styling */
+    #notificationDropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      min-width: 250px;
+      max-height: 300px;
+      overflow-y: auto;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 2000;
+    }
+
+    #notificationDropdown.show {
+      display: block;
+    }
+
+    #notificationWrapper {
+      position: relative;
+    }
+
+    #notificationList .item {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #notificationList .item:hover {
+      background: #f2f2f2;
+    }
+
+
+
+
+    /* ✅ LOW STOCK DROPDOWN STYLE */
+    #lowStockDropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      min-width: 280px;
+      max-width: 300px;
+      white-space: normal;
+      word-break: break-word;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 2000;
+    }
+
+    #lowStockList .item {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #lowStockList .item:hover {
+      background: #f2f2f2;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Topbar Start -->
+  <div class="topbar d-flex justify-content-between align-items-center">
+    <div>
+      <i class="fas fa-user-plus me-2"></i> Add New Client
+    </div>
+    <!-- <div class="d-flex align-items-center gap-2" style="cursor:pointer;" onclick="window.location.href='user.html'">
+      <span id="topbarUsername" class="text-light fw-semibold"></span>
+      <img id="topbarImage" src="uimage/default.jpg" alt="Profile" class="rounded-circle" width="40" height="40"
+        style="object-fit: cover; border: 2px solid #fff;">
+    </div> -->
+
+
+
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <div style="cursor:pointer;" onclick="window.location.href='user.html'">
+        <span id="topbarUsername" class="text-light fw-semibold"></span>
+        <img id="topbarImage" src="uimage/default.jpg" alt="Profile" class="rounded-circle" width="40" height="40"
+          style="object-fit: cover; border: 2px solid #fff;">
+      </div>
+
+
+
+
+
+
+      <!-- ✅ LOW STOCK ICON -->
+      <div class="position-relative" id="lowStockWrapper" style="cursor:pointer;">
+        <i class="fas fa-box-open fs-5 text-warning" id="lowStockIcon"></i>
+        <span id="lowStockBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          style="font-size: 10px; display:none;">0</span>
+        <div id="lowStockDropdown" class="dropdown-menu dropdown-menu-end shadow">
+          <div class="dropdown-header fw-bold">Low Stock Alert</div>
+          <div id="lowStockList"></div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+
+      <!-- <div style="cursor:pointer;">
+        <i class="fas fa-bell fa-lg text-light"></i>
+      </div> -->
+
+
+
+      <div class="position-relative" style="cursor:pointer;" id="notificationWrapper">
+        <i class="fas fa-bell fs-5" id="notificationIcon"></i>
+        <span id="notificationBadge"
+          class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          style="font-size: 10px; display:none;">0</span>
+        <div id="notificationDropdown" class="dropdown-menu dropdown-menu-end shadow">
+          <div class="dropdown-header fw-bold">Notifications</div>
+          <div id="notificationList"></div>
+        </div>
+      </div>
+
+    </div>
+
+
+
+  </div>
+  <!-- Topbar End -->
+
+  <main>
+
+    <div class="container">
+      <h2>Add New Client</h2>
+      <!-- <form id="addClientForm"> -->
+      <form id="addClientForm" enctype="multipart/form-data">
+
+        <!-- <label>NIC:</label> -->
+        <label>NIC <span style="color: red;">*</span></label>
+        <input type="text" name="nic" required pattern="[0-9]{9}[vVxX]|[0-9]{12}"
+          title="Enter valid NIC (9 digits + V/X or 12 digits)" />
+        <!-- <input type="text" name="nic" required /> -->
+
+        <!-- <label>Name:</label> -->
+        <label>Name <span style="color: red;">*</span></label>
+        <input type="text" name="name" required pattern="[A-Za-z\s]+"
+          title="Name should contain only letters and spaces" />
+
+        <!-- <input type="text" name="name" required /> -->
+
+        <!-- <label>Contact:</label> -->
+        <label>Contact <span style="color: red;">*</span></label>
+        <input type="text" name="contact" required maxlength="10" pattern="[0-9]{10}"
+          title="Please enter exactly 10 digits" inputmode="numeric" />
+        <!-- <input type="text" name="contact" required /> -->
+
+        <!-- <label>Address:</label> -->
+        <label>Address <span style="color: red;">*</span></label>
+        <textarea name="address" required></textarea>
+
+        <!-- <label>Photo URL:</label>
+        <input type="text" name="photo" /> -->
+
+        <!-- <label>Photo (Upload from device)</label>
+        <input type="file" name="photo" id="photoInput" accept="image/*" /> -->
+        <!-- preview (shows chosen image) -->
+        <!-- <img id="photoPreview" src="uimage/default.jpg" alt="Preview"
+          style="display:block; margin-top:10px; max-width:150px; max-height:150px; object-fit:cover; border-radius:6px;" />
+ -->
+
+        <button type="submit">Add Client</button>
+      </form>
+    </div>
+
+    <!-- <script>
+      const username = localStorage.getItem("loggedInUser") || "User";
+      document.getElementById("topbarUsername").innerText = username;
+
+      fetch('/api/user-info', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username })
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success && data.user.image) {
+            document.getElementById("topbarImage").src = data.user.image;
+          }
+        })
+        .catch(err => console.error("Error fetching topbar image:", err));
+
+      $('#addClientForm').submit(function (event) {
+        event.preventDefault();
+        const formData = $(this).serialize();
+
+        $.post('/add-client', formData, function (response) {
+          alert(response.message);
+          const params = new URLSearchParams(window.location.search);
+          const returnUrl = params.get('return');
+          if (returnUrl) {
+            window.location.href = returnUrl;
+          } else {
+            window.location.href = 'client.html';
+          }
+        }).fail(function () {
+          alert('Failed to add client!');
+        });
+      });
+    </script>
+ -->
+
+
+
+    <script>
+      const username = localStorage.getItem("loggedInUser") || "User";
+      document.getElementById("topbarUsername").innerText = username;
+
+      fetch('/api/user-info', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username })
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success && data.user.image) {
+            document.getElementById("topbarImage").src = data.user.image;
+          }
+        })
+        .catch(err => console.error("Error fetching topbar image:", err));
+
+      // --- Image preview logic ---
+      const photoInput = document.getElementById('photoInput');
+      const photoPreview = document.getElementById('photoPreview');
+      if (photoInput) {
+        photoInput.addEventListener('change', function () {
+          const file = this.files && this.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              photoPreview.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+          } else {
+            photoPreview.src = 'uimage/default.jpg';
+          }
+        });
+      }
+
+      // --- Submit with FormData (supports file upload) ---
+      // $('#addClientForm').submit(function (event) {
+      //   event.preventDefault();
+      //   const form = document.getElementById('addClientForm');
+      //   const fd = new FormData(form);
+
+      //   $.ajax({
+      //     url: '/add-client',
+      //     type: 'POST',
+      //     data: fd,
+      //     processData: false, // important
+      //     contentType: false, // important
+      //     success: function (response) {
+      //       alert(response.message || 'Client added successfully!');
+      //       const params = new URLSearchParams(window.location.search);
+      //       const returnUrl = params.get('return');
+      //       if (returnUrl) {
+      //         window.location.href = returnUrl;
+      //       } else {
+      //         window.location.href = 'client.html';
+      //       }
+      //     },
+      //     error: function (xhr) {
+      //       const msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to add client!';
+      //       alert(msg);
+      //     }
+      //   });
+      // });
+
+
+
+
+
+
+
+
+      // --- Contact Uniqueness Check + Submit with FormData (supports file upload) ---
+      $(document).ready(function () {
+        const $contactInput = $('input[name="contact"]');
+        const $submitBtn = $('#addClientForm button[type="submit"]');
+
+        // Create warning element dynamically
+        const $warning = $('<small id="contactWarning" style="color:red; display:none;">This contact already exists!</small>');
+        $contactInput.after($warning);
+
+        // 🟡 Real-time duplicate check
+        // $contactInput.on('blur keyup', function () {
+
+        // 🟡 Real-time duplicate check + number-only validation
+        $contactInput.on('blur keyup input', function () {
+          // Remove non-numeric characters
+          this.value = this.value.replace(/[^0-9]/g, '');
+
+          // Limit to 10 digits
+          if (this.value.length > 10) {
+            this.value = this.value.slice(0, 10);
+          }
+
+
+          const contactVal = $contactInput.val().trim();
+          if (!contactVal) {
+            $warning.hide();
+            $submitBtn.prop('disabled', false);
+            return;
+          }
+
+
+          // 🟡 Name validation - letters and spaces only
+          const $nameInput = $('input[name="name"]');
+          $nameInput.on('input', function () {
+            this.value = this.value.replace(/[^A-Za-z\s]/g, '');
+          });
+
+
+          $.get(`/api/check-contact/${contactVal}`, function (res) {
+            if (res.exists) {
+              $warning.show();
+              $submitBtn.prop('disabled', true);
+            } else {
+              $warning.hide();
+              $submitBtn.prop('disabled', false);
+            }
+          }).fail(() => {
+            console.warn("Contact check failed.");
+            $warning.hide();
+            $submitBtn.prop('disabled', false);
+          });
+        });
+
+        // --- Submit with FormData (supports file upload) ---
+        $('#addClientForm').submit(function (event) {
+          event.preventDefault();
+
+          if ($submitBtn.prop('disabled')) {
+            alert("Please fix duplicate contact before submitting.");
+            return;
+          }
+
+          const form = document.getElementById('addClientForm');
+          const fd = new FormData(form);
+
+          $.ajax({
+            url: '/add-client',
+            type: 'POST',
+            data: fd,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+              alert(response.message || 'Client added successfully!');
+              const params = new URLSearchParams(window.location.search);
+              const returnUrl = params.get('return');
+              if (returnUrl) {
+                window.location.href = returnUrl;
+              } else {
+                window.location.href = 'client.html';
+              }
+            },
+            error: function (xhr) {
+              const msg = (xhr.responseJSON && xhr.responseJSON.message)
+                ? xhr.responseJSON.message
+                : 'Failed to add client!';
+              alert(msg);
+            }
+          });
+        });
+      });
+
+    </script>
+
+
+
+
+
+
+
+
+
+
+    <script>
+      const notifWrapper = document.getElementById('notificationWrapper');
+      const notifDropdown = document.getElementById('notificationDropdown');
+      const notifBadge = document.getElementById('notificationBadge');
+      const notifList = document.getElementById('notificationList');
+
+      document.getElementById('notificationIcon').addEventListener('click', () => {
+        notifDropdown.classList.toggle('show');
+        if (notifDropdown.classList.contains('show')) {
+          localStorage.setItem("notifSoundPlayed", "false");
+          markNotificationsAsRead();
+        }
+      });
+
+      let lastNotifiedId = localStorage.getItem("lastNotifiedId") || 0;
+
+      function fetchNotifications() {
+        fetch('/api/notifications/unread-count')
+          .then(res => res.json())
+          .then(data => {
+            const count = data.count || 0;
+            notifBadge.textContent = count;
+            notifBadge.style.display = count > 0 ? 'inline' : 'none';
+          });
+
+        fetch('/api/notifications')
+          .then(res => res.json())
+          .then(data => {
+            notifList.innerHTML = '';
+            let latestId = 0;
+            data.forEach(n => {
+              const item = document.createElement('div');
+              item.className = 'item';
+              item.textContent = `${n.message} (${new Date(n.created_at).toLocaleString()})`;
+              item.onclick = () => {
+                if (n.type.includes('client')) {
+                  window.location.href = 'client.html';
+                } else if (n.type.includes('product')) {
+                  window.location.href = 'Management.html';
+                } else if (n.type.includes('invoice') || n.type.includes('bill')) {
+                  window.location.href = 'print-bill.html';
+                } else if (n.type.includes('login') || n.type.includes('logout')) {
+                  window.location.href = 'user.html';
+                } else {
+                  window.location.href = 'dashboard.html';
+                }
+              };
+              notifList.appendChild(item);
+              latestId = Math.max(latestId, n.id);
+            });
+
+            if (latestId > lastNotifiedId) {
+              const audio = document.getElementById("notifSound");
+              audio.currentTime = 0;
+              audio.play().catch(err => console.warn("Autoplay blocked:", err));
+              localStorage.setItem("lastNotifiedId", latestId);
+            }
+          });
+      }
+
+      function markNotificationsAsRead() {
+        fetch('/api/notifications/mark-read', { method: 'POST' })
+          .then(fetchNotifications);
+      }
+
+      fetchNotifications();
+      setInterval(fetchNotifications, 30000);
+
+      document.addEventListener('click', (e) => {
+        if (!notifWrapper.contains(e.target)) {
+          notifDropdown.classList.remove('show');
+        }
+      });
+
+
+
+
+
+
+
+
+
+
+      // ✅ LOW STOCK LOGIC
+      const lowStockWrapper = document.getElementById('lowStockWrapper');
+      const lowStockDropdown = document.getElementById('lowStockDropdown');
+      const lowStockBadge = document.getElementById('lowStockBadge');
+      const lowStockList = document.getElementById('lowStockList');
+
+      lowStockWrapper.addEventListener('click', () => {
+        lowStockDropdown.style.display = lowStockDropdown.style.display === 'block' ? 'none' : 'block';
+      });
+
+      function fetchLowStock() {
+        fetch('/api/low-stock')
+          .then(res => res.json())
+          .then(data => {
+            if (data.success && data.count > 0) {
+              const lastLowStockCount = parseInt(localStorage.getItem("lastLowStockCount") || 0);
+              if (data.count > lastLowStockCount) {
+                document.getElementById("lowStockSound").play().catch(err => {
+                  console.warn("Low stock sound blocked by browser autoplay policy.");
+                });
+              }
+              localStorage.setItem("lastLowStockCount", data.count);
+
+              lowStockBadge.textContent = data.count;
+              lowStockBadge.style.display = 'inline';
+
+              lowStockList.innerHTML = '';
+              const item = document.createElement('div');
+              item.className = 'item';
+              item.textContent = `Stock running low! 🚨 Please restock ${data.products.join(', ')} soon.`;
+              item.onclick = () => window.location.href = 'Management.html';
+              lowStockList.appendChild(item);
+            } else {
+              lowStockBadge.style.display = 'none';
+              lowStockDropdown.style.display = 'none';
+              lowStockList.innerHTML = '';
+            }
+          })
+          .catch(err => console.error("Failed to fetch low stock info:", err));
+      }
+
+      fetchLowStock();
+      setInterval(fetchLowStock, 30000);
+
+      document.addEventListener('click', function (e) {
+        if (!lowStockWrapper.contains(e.target)) {
+          lowStockDropdown.style.display = 'none';
+        }
+      });
+
+    </script>
+
+  </main>
+
+  <audio id="notifSound" src="audio/notification.mp3" preload="auto"></audio>
+
+  <!-- ✅ LOW STOCK AUDIO -->
+  <audio id="lowStockSound" src="audio/lowstock.mp3" preload="auto"></audio>
+
+
+</body>
+
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Spare Parts Shop System</title>
+
+    <style>
+        /* Background Styling */
+        /* body {
+            font-family: Arial, sans-serif; */
+        /* background: url('background.jpg') no-repeat center center/cover; */
+        /* background: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        } */
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #000;
+            /* Matches index.html to avoid flash */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+
+        /* Dark Overlay for Better Visibility */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            /* Dark overlay */
+        }
+
+        /* Login Box */
+        /* .login-container {
+            position: relative;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+            width: 320px;
+            text-align: center;
+            z-index: 10;
+            animation: fadeIn 0.8s ease-in-out; */
+        /* Smooth animation */
+        /* } */
+
+        .login-container {
+            position: relative;
+            /* background: rgba(255, 255, 255, 0.1); */
+            /* glass effect */
+            /* backdrop-filter: blur(12px); */
+            /* -webkit-backdrop-filter: blur(12px); */
+            /* Safari support */
+            background: rgba(255, 255, 255, 0.025);
+            /* lighter glass */
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 8px 32px rgba(0, 0, 0, 0.35);
+            width: 320px;
+            text-align: center;
+            z-index: 10;
+            animation: fadeIn 0.8s ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+
+        /* Title */
+        /* .login-container h1 {
+            color: #333;
+            margin-bottom: 20px;
+        } */
+
+
+
+        .login-container h1 {
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+
+        /* Input Fields */
+        .input-group {
+            display: flex;
+            align-items: center;
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .input-group input {
+            border: none;
+            outline: none;
+            background: none;
+            flex: 1;
+            padding-left: 10px;
+            font-size: 16px;
+        }
+
+        .input-group i {
+            color: #555;
+        }
+
+        /* Login Button */
+        .login-btn {
+            background: #007BFF;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #0056b3;
+        }
+
+        /* Show Password Toggle */
+        .password-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .password-container input {
+            flex: 1;
+        }
+
+        .toggle-password {
+            cursor: pointer;
+            margin-left: 10px;
+            color: #555;
+        }
+
+        /* Remember Me Checkbox */
+        .remember-me {
+            display: flex;
+            align-items: center;
+            justify-content: start;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .remember-me input {
+            margin-right: 8px;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+    <!-- FontAwesome for Icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <video autoplay muted loop id="bgVideo"
+        style="position:fixed; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:-1;">
+        <!-- <source src="/public/video/381997975285907459-vmake.mp4" type="video/mp4"> -->
+        <source src="/video/381997975285907459-vmake.mp4" type="video/mp4">
+
+        Your browser does not support the video tag.
+    </video>
+
+
+    <div class="overlay"></div> <!-- Dark Overlay -->
+
+    <div class="login-container">
+        <h1>Login</h1>
+        <form id="loginForm">
+
+
+            <!-- Username Field -->
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="username" name="username" placeholder="Enter Username" required>
+            </div>
+
+            <!-- Password Field with Show/Hide -->
+            <div class="input-group password-container">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" name="password" placeholder="Enter Password" required>
+                <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="remember-me">
+                <input type="checkbox" id="remember" name="remember">
+                <label for="remember">Remember Me</label>
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="login-btn">Login</button>
+
+        </form>
+    </div>
+
+    <script>
+        // Toggle Password Visibility
+        function togglePassword() {
+            var passwordField = document.getElementById("password");
+            var icon = document.querySelector(".toggle-password");
+
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                passwordField.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+    </script>
+
+    <!-- ✅ Add this block -->
+    <script>
+        // Disable login button and show loader text on form submit
+        document.querySelector("form").addEventListener("submit", function () {
+            const loginBtn = document.querySelector(".login-btn");
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = 'Logging in... <span style="font-size: 14px;">⏳</span>';
+        });
+    </script>
+
+
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async function (e) {
+            e.preventDefault(); // Stop default form action
+
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const loginBtn = document.querySelector(".login-btn");
+
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = 'Logging in... ⏳';
+
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const result = await response.json();
+                // if (response.ok && result.success) {
+                //     alert("Login Successful!");
+                //     // ✅ Save username to localStorage
+                //     localStorage.setItem("loggedInUser", username);
+                //     window.location.href = "/dashboard";
+
+
+                // } else {
+                //     alert("Invalid Credentials!");
+                //     window.location.reload(); // ✅ Refresh immediately after alert
+
+                // }
+
+
+                if (response.ok && result.success) {
+                    alert("Login Successful!");
+                    localStorage.setItem("loggedInUser", username);
+                    window.location.href = "/dashboard";
+                } else {
+                    alert(result.message || "Invalid Credentials or system in use!");
+                    window.location.reload();
+                }
+
+
+
+            } catch (error) {
+                alert("Something went wrong. Try again!");
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = 'Login';
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>
